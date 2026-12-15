@@ -14,7 +14,40 @@ Se mantiene al día en cada fase, no al final. Método: spec-driven development 
 | Repo y desarrollo fuera de OneDrive (`C:\dev`) | Agente | Carpeta sincronizada | Evitar bloqueos de sincronización sobre `node_modules` y `.git` |
 
 ## 2. Configuración del agente
-_Fase 3._
+
+Principio (Unidad 3): **una instrucción no es un control**. Lo que debe cumplirse siempre va en permisos, hooks, base de datos o CI; `CLAUDE.md` explica el porqué.
+
+### Tabla de protecciones
+
+| Riesgo | Mecanismo | Tipo | Por qué ese tipo y no otro |
+| --- | --- | --- | --- |
+| Ajustar el oráculo para aprobar | deny Edit/Write `eval/gold.json` + hook `protect_oracle` | Permiso + hook | El permiso bloquea; el hook explica al agente qué hacer y cubre rutas absolutas de Windows |
+| Modificar los datos de entrada | deny Edit/Write `data/**` + hook | Permiso + hook | Igual que el oráculo: la entrada es inmutable |
+| Reescribir una migración ya aplicada | hook `protect_oracle` (consulta `git cat-file HEAD:`) | Hook | Un permiso no sabe si el fichero está commiteado; el hook sí |
+| Subir secretos | deny Read `.env*` + hook `check_secrets` en `git commit` + gitleaks en CI | Permiso + hook + CI | Tres capas: no leerlos, no commitearlos y detectarlos si algo se escapa |
+| Olvidar typecheck y tests | hook PostToolUse `run_checks` | Hook | Debe ocurrir siempre tras un evento: es justo el caso de uso de un hook |
+| Dar por terminado en rojo | hook Stop `stop_acceptance` con presupuesto de 4 | Hook (loop engineering) | Goal, verifier, termination, budget y escalation explícitos |
+| Gastar cuota del LLM en bucle | `acceptance` con LLM simulado; `pnpm eval` real solo en la skill | Diseño + skill | El verificador del bucle debe ser determinista y gratis |
+| Tocar producción sin querer | ask en `git push`, `git tag`, `supabase db push`, `vercel`, `pnpm seed/import` | Permiso | A mayor impacto y menor reversibilidad, menos autonomía (Unidad 3, HITL) |
+| Reescribir historial | deny `--amend`, `rebase`, `reset --hard`, `push --force` | Permiso | El historial es evidencia del proceso |
+| Fugas entre responsables | RLS en Postgres + tests de BD | Control en BD | La publishable key está en el navegador: la UI no es un control |
+| Inyección de prompt en correos | Delimitadores + esquema Zod + escenario E8 | Código + test | El modelo solo puede devolver una categoría válida |
+
+### Mecanismos de extensión
+
+| Mecanismo | Problema | Por qué ese mecanismo |
+| --- | --- | --- |
+| `CLAUDE.md` (importa `AGENTS.md`) | Comandos, límites y «terminado» | Lo que el agente debe recordar siempre; `AGENTS.md` sirve a cualquier agente |
+| Hooks (4) | Controles que no pueden depender de la memoria del agente | Ocurren siempre ante un evento |
+| Subagentes `spec-reviewer`, `security-reviewer`, `classifier-reviewer` | Revisión independiente que intenta refutar | Contexto aislado, solo lectura, no escribieron el código |
+| Skill `classify-eval` | Evaluación repetible y delicada (consume cuota) | Se invoca cuando hace falta, con pasos, criterio de parada y formato de salida |
+| `docs/status.md` | Continuidad tras `/clear` o `/compact` | Solo sobrevive lo escrito |
+
+### Prueba de los hooks sin agente
+
+`tests/hooks/hooks.test.ts` pasa a cada hook el mismo JSON que envía Claude Code y comprueba el código de salida: 12 casos (bloquea `eval/gold.json`, `data/`, `.env*`, rutas absolutas y migraciones commiteadas; permite `.env.example`, código y migraciones nuevas; bloquea commits con secret keys o variables con valor; permite commits limpios). Se ejecuta en CI.
+
+**Defecto inyectado** (2026-12-15): se cambió en `protect_oracle` el patrón de `eval/gold.json` por uno que nunca coincide → fallaron 2 tests («bloquea eval/gold.json» y «rutas absolutas de Windows»). Restaurado → 13/13 en verde. Los tests protegen la propiedad central.
 
 ## 3. Ciclo de iteración
 _Fase 4._
