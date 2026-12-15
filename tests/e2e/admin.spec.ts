@@ -3,9 +3,17 @@ import { ADMIN, DANI_NAME, login } from "./helpers";
 
 test.beforeEach(async ({ page }) => login(page, ADMIN));
 
+test("R2 · la importación desde admin no duplica tickets", async ({ page }) => {
+  const before = await page.getByText(/^\d+ tickets$/).textContent();
+  await page.getByRole("button", { name: "Importar correos" }).click();
+  await expect(page.getByText("Importados; clasificando en segundo plano")).toBeVisible({ timeout: 30_000 });
+  await page.reload();
+  await expect(page.getByText(/^\d+ tickets$/)).toHaveText(before!);
+});
+
 test("E15 (R18) · filtrar estado = Nuevo y responsable = Dani Pons", async ({ page }) => {
-  await page.getByLabel("Estado").selectOption({ label: "Nuevo" });
-  await page.getByLabel("Responsable").selectOption({ label: DANI_NAME });
+  await page.getByRole("combobox", { name: "Estado" }).selectOption({ label: "Nuevo" });
+  await page.getByRole("combobox", { name: "Responsable" }).selectOption({ label: DANI_NAME });
   await page.getByRole("button", { name: "Filtrar" }).click();
   const rows = page.locator("tbody tr");
   await expect(rows.first()).toBeVisible();
@@ -44,6 +52,6 @@ test("E16 (R20) · alta manual: se clasifica Soporte técnico y va a Dani Pons",
 
 test("R27 · la pantalla de aciertos muestra precisión y corregidos", async ({ page }) => {
   await page.goto("/admin/accuracy");
-  await expect(page.getByText("Precisión")).toBeVisible();
-  await expect(page.getByText("Corregidos")).toBeVisible();
+  await expect(page.getByText("Precisión", { exact: true })).toBeVisible();
+  await expect(page.getByText("Corregidos", { exact: true })).toBeVisible();
 });
