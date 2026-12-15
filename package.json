@@ -13,7 +13,8 @@
     "acceptance": "vitest run --project acceptance --project db --project unit",
     "seed": "tsx --conditions=react-server --env-file=.env.local scripts/seed.ts",
     "import": "tsx --conditions=react-server --env-file=.env.local scripts/import.ts",
-    "eval": "tsx --conditions=react-server --env-file=.env.local scripts/eval.ts"
+    "eval": "tsx --conditions=react-server --env-file=.env.local scripts/eval.ts",
+    "migrate": "tsx --env-file=.env.local scripts/migrate.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.139",
