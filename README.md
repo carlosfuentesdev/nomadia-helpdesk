@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nomadia Travel · Mesa de soporte
 
-## Getting Started
+Los correos de soporte entran, un LLM los clasifica en una de 4 categorías y cada ticket se asigna automáticamente al responsable de su categoría. Cada responsable trabaja en su kanban; el administrador lo ve todo.
 
-First, run the development server:
+- **App:** _URL de Vercel (se añade al desplegar)_
+- **Stack:** Next.js 16 (App Router, TypeScript estricto) · Supabase (Postgres, Auth, RLS, Realtime) · Vercel AI SDK 7 · Vercel (región `cdg1`, París)
+
+## Credenciales de demostración
+
+Contraseña de todos: `Nomadia-Demo-2026`. Solo dan acceso a esta demo.
+
+| Usuario | Rol | Categoría |
+| --- | --- | --- |
+| `admin@nomadia.demo` | Administrador | Todas |
+| `lucia.ferrer@nomadia.demo` | Responsable | Reservas y modificaciones |
+| `marc.oliver@nomadia.demo` | Responsable | Facturación y pagos |
+| `irene.salas@nomadia.demo` | Responsable | Incidencias en destino |
+| `dani.pons@nomadia.demo` | Responsable | Acceso y soporte técnico |
+
+## Qué hace
+
+- **Responsable** (`/board`): kanban de Nuevo · En curso · Esperando al cliente · Resuelto con arrastrar y soltar (o el selector «Mover a», útil en móvil). Solo ve sus tickets. Cada tarjeta abre el correo completo, la clasificación, el resumen y el historial.
+- **Administrador** (`/admin`): todos los tickets con filtros por estado, categoría y responsable; resumen por estado y por responsable; importar correos; alta manual (máx. 20/hora) que sigue el mismo camino que un correo; corregir la categoría; cambiar el estado; reintentar los «Sin clasificar».
+- **Opcionales implementados:** marca «Revisar» con confianza < 0,7 · pantalla de aciertos (precisión frente a las correcciones del admin) · cambio de responsable de una categoría · tiempo real en kanban y admin · resumen de una línea por ticket · historial de cambios.
+
+## Arrancar en local
+
+Requisitos: Node 22, pnpm 10 y un proyecto de Supabase.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local     # rellena las variables (ver comentarios del fichero)
+pnpm migrate                   # aplica supabase/migrations al proyecto
+pnpm seed                      # 5 usuarios de demo y 4 categorías
+pnpm run import:emails         # importa y clasifica data/emails.json (idempotente)
+pnpm dev                       # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`pnpm run import:emails` lleva `run` porque `pnpm import` es un comando propio de pnpm. La importación también se lanza desde `/admin` con «Importar correos».
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Comprobaciones: `pnpm typecheck` · `pnpm lint` · `pnpm test` (unitarios, hooks, BD contra Postgres y aceptación con LLM simulado) · `pnpm eval` (precisión con el LLM real) · `pnpm e2e` (Playwright contra Supabase).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Modelo y motivo
 
-## Learn More
+`LLM_CHAIN=google:gemini-flash-lite-latest,groq:openai/gpt-oss-120b,mistral:mistral-small-latest`
 
-To learn more about Next.js, take a look at the following resources:
+- **Por qué un nivel gratuito:** no se usa ninguna clave de pago en un repositorio que se comparte; el coste y el riesgo de abuso son cero.
+- **Por qué Gemini Flash-Lite:** clasificar 4 categorías es una tarea corta que no necesita un modelo grande. Flash-Lite da salida estructurada fiable, ~15 peticiones/min y cientos al día sin tarjeta. **Resultado con el LLM real: 48/50 (96 %)** contra un oráculo etiquetado a mano (`eval/gold.json`), incluido el correo con inyección de prompt.
+- **Cadena configurable:** proveedor y modelo se cambian solo con variables de entorno. Se activan los que tienen key; cada uno tiene 2 intentos con espera y después se pasa al siguiente. Un limitador por proveedor respeta las cuotas aunque haya concurrencia. Mistral era la primera opción, pero su API ya exige pay-as-you-go: el cambio a Gemini fue solo de configuración ([ADR-004](docs/decisions/004-cadena-de-llm.md)).
+- **Aviso:** en los niveles gratuitos el proveedor puede usar las peticiones para mejorar sus modelos. Aquí los correos son ficticios; con datos reales se usaría un plan de pago con retención cero.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Prompt y esquema
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Prompt** ([`src/classifier/prompt.ts`](src/classifier/prompt.ts)): las categorías y sus descripciones se leen de la base de datos, no están escritas en el código. Seis reglas de desempate generales (qué equipo tiene que actuar primero, viaje en curso o futuro, plataforma o reserva, dinero ya cobrado, idioma) que no mencionan ningún correo del conjunto de prueba.
+- **Defensa ante inyección:** el correo va entre `<correo>…</correo>` como dato de un tercero, y cualquier variante de esa etiqueta dentro del correo se neutraliza. Además, la salida del modelo solo puede tocar categoría, confianza, motivo y resumen: nunca el estado ni el responsable.
+- **Esquema** ([`src/domain/classification.ts`](src/domain/classification.ts)), validado con Zod dos veces (en el AI SDK y al recibirlo):
 
-## Deploy on Vercel
+```ts
+{ category: "reservas" | "facturacion" | "incidencias" | "soporte_tecnico",
+  confidence: number /* 0-1 */, reason: string /* ≤300 */, summary: string /* una línea, ≤140 */ }
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Baja confianza y fallos
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Confianza < 0,7:** el ticket se asigna igualmente a su responsable y aparece marcado «Revisar» en administración, para que el admin lo confirme o lo corrija.
+- **Fallo de toda la cadena** (cuota, 503, respuesta fuera de esquema): el ticket queda «Sin clasificar», sin responsable y visible solo para el admin, con botón de reintento. Un ticket ya clasificado nunca se reclasifica (lo garantiza la base de datos).
+- **Corrección del admin:** cambia el responsable y devuelve el ticket a «Nuevo»; se conserva la categoría que propuso el modelo para medir la precisión.
+
+## Seguridad
+
+- La autorización vive en la base de datos: RLS en todas las tablas y permisos explícitos por columna. Un responsable no puede ver ni mover tickets ajenos aunque llame a la API directamente.
+- La asignación la hacen triggers de Postgres, no el código de la aplicación.
+- La secret key de Supabase y las del LLM solo existen en servidor (`server-only`) y en Vercel; el navegador solo tiene la URL y la publishable key. gitleaks revisa el historial en CI.
+
+## Fuera de alcance
+
+Recepción real de correo (IMAP o webhook) y respuesta al cliente; registro de usuarios y recuperación de contraseña; SLA y notificaciones; adjuntos; multi-idioma de la interfaz.
+
+## Cómo se ha usado la IA
+
+El desarrollo se ha hecho con Claude Code siguiendo un método de desarrollo guiado por especificación: spec → plan → tareas con TDD → revisión independiente, con un tag `phase-N` por fase.
+
+- **Especificación** ([`docs/specs/NOM-1/spec.md`](docs/specs/NOM-1/spec.md)): requisitos R1-R34, escenarios E1-E20 con correos reales y 18 aclaraciones que el agente detectó y decidió la persona.
+- **Controles, no solo instrucciones** ([`.claude/`](.claude)): hooks que impiden editar el oráculo y los datos, bloquean commits con secretos, pasan typecheck y tests tras cada edición y no dejan terminar con la aceptación en rojo; subagentes de solo lectura para revisar spec, seguridad y clasificador.
+- **Oráculo humano:** `eval/gold.json`, etiquetado a mano y protegido del agente, mide la precisión real del modelo.
+- **Memoria del proceso** ([`docs/report.md`](docs/report.md)): decisiones, configuración del agente, cada vuelta del ciclo (con defectos inyectados para comprobar que los tests los detectan) y la revisión final. Decisiones de arquitectura en [`docs/decisions/`](docs/decisions).
