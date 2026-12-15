@@ -56,6 +56,7 @@ Principio (Unidad 3): **una instrucción no es un control**. Lo que debe cumplir
 | Trigger de responsable | `categories_owner_changed` usaba `old.owner_id` en RETURNING (valor erróneo en el evento) | CTE `targets` con el responsable previo |
 | Eval 1 (T11) | 0/50: 402 `billing_no_api_budget_configured` de Mistral en las 50 llamadas; el informe no guardaba el motivo y se diagnosticó a mano | El eval guarda el motivo de cada fallo y hace una llamada previa que cancela si la cadena no responde (exit 2) |
 | Eval 2 (T11) | 48/50 con Gemini Flash-Lite; MAIL-041 mal clasificado, MAIL-038 sin clasificar por 503 sin respaldo | ADR-004 aceptado; sin tocar el prompt para no sobreajustar a 1 fallo de un caso dudoso |
+| Despliegue (T19) | El plan preveía un proyecto Supabase de producción aparte; Carlos decide usar el proyecto ya migrado y validado (e2e 20/20) para la demo, por plazo | Desviación registrada; el proyecto de demo se mantiene activo con el cron diario |
 | Orden de tareas | T3-T5 se implementaron antes que T1-T2 (oráculo escrito después de los primeros módulos) | Anotado como desviación; el oráculo se escribió antes de los servicios T9-T10 |
 
 Evidencia de cada vuelta de hooks: `.claude/logs/test-runs.log`.
