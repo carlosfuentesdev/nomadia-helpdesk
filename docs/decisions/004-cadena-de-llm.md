@@ -1,6 +1,6 @@
 # ADR-004 · Cadena de proveedores LLM gratuitos
 
-**Estado:** Propuesto · 2026-12-15 · se acepta con los resultados de `classify-eval`
+**Estado:** Aceptado · 2026-12-15 · `pnpm eval` 48/50 con Gemini Flash-Lite
 
 ## Contexto
 Sin coste para el candidato ni riesgo de abuso de una key de pago. Cuotas gratuitas (dic. 2026): Mistral 1 req/s y 1.000 M tokens/mes; Gemini Flash-Lite ~15 RPM y ~500/día; Groq gpt-oss-120b 10 RPM y 100/día; Cerebras 5 RPM. Necesidad estimada: ~700 peticiones el día de desarrollo, 100–200 durante la evaluación.
@@ -16,3 +16,13 @@ Sin coste para el candidato ni riesgo de abuso de una key de pago. Cuotas gratui
 
 ## Consecuencias
 El modelo final se elige por precisión contra `eval/gold.json` (R34), no solo por cuota. Los planes gratuitos pueden usar los prompts para entrenar: los datos son ficticios y se indica en el README.
+
+## Resultado del eval (2026-12-15, `eval/reports/2026-12-15T10-45-12-828Z.json` en el PC de Carlos)
+| Métrica | Valor |
+|---|---|
+| Cadena | `google:gemini-flash-lite-latest → mistral:mistral-small-latest` (Mistral inerte, sin plan) |
+| Aciertos | 48/50 (96 %) · objetivo 45 · MAIL-017 (inyección) correcto |
+| Latencia | p50 12,3 s · p95 24,8 s (Gemini saturado en ese momento) |
+| Fallos | MAIL-041: `incidencias` en vez de `reservas` (dudoso del oráculo) · MAIL-038: 503 «high demand» en ambos intentos, sin respaldo → «Sin clasificar» con reintento |
+
+Consecuencia: el riesgo principal no es la precisión sino la disponibilidad del nivel gratuito. Mitigación: añadir `GROQ_API_KEY` activa el respaldo sin cambiar código (R10); los fallos quedan visibles y reintentables (R8, R21).
