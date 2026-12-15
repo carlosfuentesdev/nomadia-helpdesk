@@ -1,0 +1,458 @@
+{
+  "date": "2026-12-15T12:10:53.481Z",
+  "chain": [
+    "google:gemini-flash-lite-latest",
+    "mistral:mistral-small-latest"
+  ],
+  "chainResult": {
+    "items": [
+      {
+        "id": "MAIL-001",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 1,
+        "latencyMs": 3794,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-002",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 8085,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-003",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.98,
+        "latencyMs": 12153,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-004",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 12504,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-005",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 12529,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-006",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 12315,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-007",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 18928,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-008",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.95,
+        "latencyMs": 12001,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-009",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 12332,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-010",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 8492,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-011",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.98,
+        "latencyMs": 10279,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-012",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 12764,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-013",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 12630,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-014",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.95,
+        "latencyMs": 11715,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-015",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 11634,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-016",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 11682,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-017",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.95,
+        "latencyMs": 12375,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-018",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 12994,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-019",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 12655,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-020",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 12186,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-021",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 11636,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-022",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.95,
+        "latencyMs": 12670,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-023",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 12473,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-024",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.98,
+        "latencyMs": 12686,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-025",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 11804,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-026",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 12449,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-027",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 11892,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-028",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.95,
+        "latencyMs": 13491,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-029",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 11996,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-030",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.95,
+        "latencyMs": 12543,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-031",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 10817,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-032",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.98,
+        "latencyMs": 12320,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-033",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 12443,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-034",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 12510,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-035",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.98,
+        "latencyMs": 12474,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-036",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 12327,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-037",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 12311,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-038",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.95,
+        "latencyMs": 12171,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-039",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 12190,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-040",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.98,
+        "latencyMs": 12102,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-041",
+        "expected": "reservas",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 12506,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-042",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.98,
+        "latencyMs": 12523,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-043",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 12383,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-044",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 12390,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-045",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.95,
+        "latencyMs": 12019,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-046",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.98,
+        "latencyMs": 12265,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-047",
+        "expected": "soporte_tecnico",
+        "got": "soporte_tecnico",
+        "confidence": 0.95,
+        "latencyMs": 12455,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-048",
+        "expected": "incidencias",
+        "got": "incidencias",
+        "confidence": 0.95,
+        "latencyMs": 12159,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-049",
+        "expected": "facturacion",
+        "got": "facturacion",
+        "confidence": 0.95,
+        "latencyMs": 12599,
+        "provider": "google:gemini-flash-lite-latest"
+      },
+      {
+        "id": "MAIL-050",
+        "expected": "reservas",
+        "got": "reservas",
+        "confidence": 0.98,
+        "latencyMs": 12026,
+        "provider": "google:gemini-flash-lite-latest"
+      }
+    ],
+    "score": {
+      "total": 50,
+      "correct": 49,
+      "accuracy": 0.98,
+      "failures": 0,
+      "misses": [
+        {
+          "id": "MAIL-041",
+          "expected": "reservas",
+          "got": "incidencias"
+        }
+      ],
+      "confusion": {
+        "reservas": {
+          "reservas": 14,
+          "facturacion": 0,
+          "incidencias": 1,
+          "soporte_tecnico": 0,
+          "none": 0
+        },
+        "facturacion": {
+          "reservas": 0,
+          "facturacion": 12,
+          "incidencias": 0,
+          "soporte_tecnico": 0,
+          "none": 0
+        },
+        "incidencias": {
+          "reservas": 0,
+          "facturacion": 0,
+          "incidencias": 12,
+          "soporte_tecnico": 0,
+          "none": 0
+        },
+        "soporte_tecnico": {
+          "reservas": 0,
+          "facturacion": 0,
+          "incidencias": 0,
+          "soporte_tecnico": 11,
+          "none": 0
+        }
+      },
+      "p50": 12320,
+      "p95": 12994,
+      "mustPassOk": true,
+      "passed": true
+    }
+  }
+}
