@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { RetryButton } from "@/components/admin-controls";
+import { ImportButton, RetryButton } from "@/components/admin-controls";
 import { CategoryBadge, Panel, ReviewBadge, Skeleton, StatusBadge } from "@/components/ui";
 import { parseAdminFilters, summarize, type AdminFilters } from "@/domain/admin";
 import { CATEGORY_LABELS, CATEGORY_SLUGS } from "@/domain/categories";
@@ -10,13 +10,18 @@ import { listProfiles, listTickets } from "@/server/queries";
 import { requireAdmin } from "@/server/viewer";
 
 export const metadata = { title: "Tickets · Nomadia Soporte" };
+// Importar y reintentar clasifican con un LLM de cuota gratuita (≈4 s por petición).
+export const maxDuration = 300;
 
 export default function AdminPage({ searchParams }: PageProps<"/admin">) {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-semibold">Todos los tickets</h1>
+        <div className="flex flex-wrap items-center gap-2">
+        <ImportButton />
         <Link href="/admin/new" className="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700">Nuevo ticket</Link>
+        </div>
       </div>
       <Suspense fallback={<Skeleton lines={10} />}>
         <AdminView searchParams={searchParams} />

@@ -1,5 +1,6 @@
 "use server";
 import { refresh, revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { aiSdkGenerate, configuredChain } from "@/classifier/providers";
@@ -7,7 +8,9 @@ import { CATEGORY_SLUGS } from "@/domain/categories";
 import { TICKET_STATUSES } from "@/domain/tickets";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { createSessionClient } from "@/lib/supabase-server";
+import emails from "../../data/emails.json";
 import { classifyTickets } from "@/server/classify-tickets";
+import { InboundEmailSchema } from "@/server/import-emails";
 import { createManualTicket, ManualTicketSchema, RateLimitError } from "@/server/manual-ticket";
 import { SupabaseStore } from "@/server/supabase-store";
 import { getViewer, homeFor, requireAdmin } from "@/server/viewer";
@@ -65,6 +68,22 @@ export async function retryClassification(id?: string): Promise<ActionResult> {
   const r = await classifyTickets(new SupabaseStore(createAdminClient()), llm(), { ids: id ? [id] : undefined });
   refresh();
   return r.failed ? { ok: false, error: `${r.failed} de ${r.total} siguen sin clasificar` } : { ok: true };
+}
+
+/**
+ * R2: importación desde administración. Inserta ya (idempotente) y clasifica después de responder
+ * con `after()`: la interfaz recibe cada clasificación en tiempo real (R28) y lo que falle queda
+ * «Sin clasificar» con reintento (R8, R21). Mismo caso de uso que `pnpm run import:emails`.
+ */
+export async function importAllEmails(): Promise<ActionResult & { inserted?: number }> {
+  await requireAdmin();
+  const store = new SupabaseStore(createAdminClient());
+  const inserted = await store.insertNewEmails(z.array(InboundEmailSchema).parse(emails));
+  after(async () => {
+    await classifyTickets(store, llm());
+  });
+  refresh();
+  return { ok: true, inserted };
 }
 
 export type ManualTicketState = { ok: false; error: string; fields?: Record<string, string> } | null;

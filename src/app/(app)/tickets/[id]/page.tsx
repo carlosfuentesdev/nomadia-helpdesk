@@ -9,6 +9,8 @@ import { STATUS_LABELS, type TicketStatus } from "@/domain/tickets";
 import { getTicket, listProfiles, type TicketEvent } from "@/server/queries";
 import { requireViewer } from "@/server/viewer";
 
+export const maxDuration = 300;
+
 export default function TicketPage({ params }: PageProps<"/tickets/[id]">) {
   return (
     <Suspense fallback={<Skeleton lines={8} />}>

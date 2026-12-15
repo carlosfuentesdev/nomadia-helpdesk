@@ -6,6 +6,8 @@ import { requireAdmin } from "@/server/viewer";
 
 export const metadata = { title: "Nuevo ticket · Nomadia Soporte" };
 
+export const maxDuration = 300;
+
 export default function NewTicketPage() {
   return (
     <div className="max-w-2xl">

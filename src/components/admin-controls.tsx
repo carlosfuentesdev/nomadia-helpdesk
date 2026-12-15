@@ -1,6 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
-import { changeOwner, recategorize, retryClassification } from "@/app/actions";
+import { changeOwner, importAllEmails, recategorize, retryClassification } from "@/app/actions";
 import { CATEGORY_LABELS, CATEGORY_SLUGS, type CategorySlug } from "@/domain/categories";
 
 function useAction() {
@@ -61,6 +61,23 @@ export function OwnerSelect({ slug, ownerId, owners }: { slug: CategorySlug; own
         {owners.map((o) => <option key={o.id} value={o.id}>{o.full_name}</option>)}
       </select>
       {feedback}
+    </span>
+  );
+}
+
+/** R2: importar los correos de la bandeja de demostración. */
+export function ImportButton() {
+  const { pending, run, feedback } = useAction();
+  return (
+    <span className="inline-flex items-center gap-2">
+      {feedback}
+      <button disabled={pending} onClick={() => run(async () => {
+        const r = await importAllEmails();
+        return r.ok ? { ok: true } : r;
+      }, "Importados; clasificando en segundo plano")}
+        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100 disabled:opacity-50">
+        {pending ? "Importando…" : "Importar correos"}
+      </button>
     </span>
   );
 }
