@@ -59,7 +59,7 @@ Principio (Unidad 3): **una instrucción no es un control**. Lo que debe cumplir
 | Despliegue (T19) | El plan preveía un proyecto Supabase de producción aparte; Carlos decide usar el proyecto ya migrado y validado (e2e 20/20) para la demo, por plazo | Desviación registrada; el proyecto de demo se mantiene activo con el cron diario |
 | Orden de tareas | T3-T5 se implementaron antes que T1-T2 (oráculo escrito después de los primeros módulos) | Anotado como desviación; el oráculo se escribió antes de los servicios T9-T10 |
 
-Evidencia de cada vuelta de hooks: `.claude/logs/test-runs.log`.
+Los hooks registran cada vuelta en `.claude/logs/test-runs.log` (local, fuera del repo); esta tabla resume lo relevante.
 
 ## 4. Trazabilidad
 | Requisito | Escenarios | Test o criterio de aceptación |
