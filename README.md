@@ -72,9 +72,30 @@ Comprobaciones: `pnpm typecheck` · `pnpm lint` · `pnpm test` (unitarios, hooks
 - La asignación la hacen triggers de Postgres, no el código de la aplicación.
 - La secret key de Supabase y las del LLM solo existen en servidor (`server-only`) y en Vercel; el navegador solo tiene la URL y la publishable key. gitleaks revisa el historial en CI.
 
+## Decisiones ante ambigüedades
+
+El enunciado deja casos abiertos. En vez de improvisarlos, se listaron 18 aclaraciones en la [spec](docs/specs/NOM-1/spec.md#aclaraciones); las principales:
+
+- **Correos que tocan dos categorías:** van al equipo que tiene que actuar primero para desbloquear al cliente, que es el criterio de Nomadia.
+- **Baja confianza (< 0,7):** el ticket se asigna igualmente y se marca «Revisar». No se retiene, porque la asignación debe ser automática.
+- **Recategorizar:** el ticket vuelve a «Nuevo», porque el nuevo responsable aún no lo ha visto, y deja de verlo el anterior.
+- **Reimportar:** nunca reclasifica un ticket ya clasificado, para no pisar una corrección del admin.
+- **Cambiar el responsable de una categoría:** mueve los tickets abiertos; los resueltos se quedan con quien los resolvió.
+- **Fechas:** se guardan en UTC y se muestran en hora de Madrid.
+- **Modelo de datos:** se sigue el orientativo y se añaden los campos de clasificación (proveedor, modelo, intentos, error) y `source_ref` para que la importación sea idempotente.
+
 ## Fuera de alcance
 
 Recepción real de correo (IMAP o webhook) y respuesta al cliente; registro de usuarios y recuperación de contraseña; SLA y notificaciones; adjuntos; multi-idioma de la interfaz.
+
+## Qué haría con más tiempo
+
+- **Respaldo real en la cadena de LLM:** hoy solo Gemini tiene key. Durante la importación dio algún 503 por saturación, y esos tickets se recuperaron con «Reintentar».
+- **Clasificación en una cola de trabajos** en lugar de `after()`, con reintentos programados y un panel de errores por proveedor.
+- **Calibrar el umbral de confianza** con más datos etiquetados; la confianza que el propio modelo declara suele estar mal calibrada.
+- **Aprender de las correcciones del admin:** las más frecuentes, como ejemplos en el prompt, y volver a medir con `pnpm eval`.
+- **Notificaciones** al responsable y SLA por categoría, priorizando las incidencias con viajeros ya en destino.
+- **Base de datos de producción separada de la de pruebas.** Hoy la demo comparte proyecto de Supabase con los e2e.
 
 ## Cómo se ha usado la IA
 
@@ -83,4 +104,4 @@ El desarrollo se ha hecho con Claude Code siguiendo un método de desarrollo gui
 - **Especificación** ([`docs/specs/NOM-1/spec.md`](docs/specs/NOM-1/spec.md)): requisitos R1-R34, escenarios E1-E20 con correos reales y 18 aclaraciones que el agente detectó y decidió la persona.
 - **Controles, no solo instrucciones** ([`.claude/`](.claude)): hooks que impiden editar el oráculo y los datos, bloquean commits con secretos, pasan typecheck y tests tras cada edición y no dejan terminar con la aceptación en rojo; subagentes de solo lectura para revisar spec, seguridad y clasificador.
 - **Oráculo humano:** `eval/gold.json`, etiquetado a mano y protegido del agente, mide la precisión real del modelo.
-- **Memoria del proceso** ([`docs/report.md`](docs/report.md)): decisiones, configuración del agente, cada vuelta del ciclo (con defectos inyectados para comprobar que los tests los detectan) y la revisión final. Decisiones de arquitectura en [`docs/decisions/`](docs/decisions).
+- **Memoria del proceso** ([`docs/report.md`](docs/report.md)): decisiones, configuración del agente, cada vuelta del ciclo (con defectos inyectados para comprobar que los tests los detectan) y la revisión final ([`docs/review.md`](docs/review.md): cada hallazgo de los revisores con su decisión y su commit). Decisiones de arquitectura en [`docs/decisions/`](docs/decisions).
