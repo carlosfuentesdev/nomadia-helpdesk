@@ -28,7 +28,7 @@ Principio (Unidad 3): **una instrucción no es un control**. Lo que debe cumplir
 | Olvidar typecheck y tests | hook PostToolUse `run_checks` | Hook | Debe ocurrir siempre tras un evento: es justo el caso de uso de un hook |
 | Dar por terminado en rojo | hook Stop `stop_acceptance` con presupuesto de 4 | Hook (loop engineering) | Goal, verifier, termination, budget y escalation explícitos |
 | Gastar cuota del LLM en bucle | `acceptance` con LLM simulado; `pnpm eval` real solo en la skill | Diseño + skill | El verificador del bucle debe ser determinista y gratis |
-| Tocar producción sin querer | ask en `git push`, `git tag`, `supabase db push`, `vercel`, `pnpm seed/import` | Permiso | A mayor impacto y menor reversibilidad, menos autonomía (Unidad 3, HITL) |
+| Tocar producción sin querer | ask en `git push`, `git tag`, `pnpm migrate`, `supabase db push`, `vercel`, `pnpm seed`, `pnpm run import:emails`, `pnpm e2e`, `pnpm eval` | Permiso | A mayor impacto y menor reversibilidad, menos autonomía (Unidad 3, HITL) |
 | Reescribir historial | deny `--amend`, `rebase`, `reset --hard`, `push --force` | Permiso | El historial es evidencia del proceso |
 | Fugas entre responsables | RLS en Postgres + tests de BD | Control en BD | La publishable key está en el navegador: la UI no es un control |
 | Inyección de prompt en correos | Delimitadores + esquema Zod + escenario E8 | Código + test | El modelo solo puede devolver una categoría válida |
@@ -62,7 +62,25 @@ Principio (Unidad 3): **una instrucción no es un control**. Lo que debe cumplir
 Evidencia de cada vuelta de hooks: `.claude/logs/test-runs.log`.
 
 ## 4. Trazabilidad
-_Se completa en la fase 4: requisito → escenario → test._
+| Requisito | Escenarios | Test o criterio de aceptación |
+| --- | --- | --- |
+| R1-R3 importación idempotente y correo completo | E1, E2, E3 | `tests/acceptance/services.acceptance.test.ts` (E1-E3); `tests/db/tickets.db.test.ts` (source_ref único); e2e R2 |
+| R5-R7, R10 clasificación con AI SDK, esquema, cadena | E4, E5 | `tests/unit/classification-schema.test.ts`, `chain.test.ts`; aceptación E4 de extremo a extremo |
+| R8, R21 fallo → «Sin clasificar» y reintento | E6, E7 | aceptación E6/E7; BD pending → classified |
+| R9 el correo es un dato | E8 | `tests/unit/prompt.test.ts`; `pnpm eval` (MAIL-017 obligatorio) |
+| R11-R13, R25 asignación por trigger e historial | E9, E10 | `tests/db/tickets.db.test.ts` E9, E10; `hardening.db.test.ts` |
+| R14-R17, R24 kanban y aislamiento | E12, E13, E14 | BD E12-E14; e2e E14, R14, R24 |
+| R18, R19 admin: lista, filtros, resumen | E15 | `tests/unit/views.test.ts`; e2e E15, R19 |
+| R20, A15 alta manual | E16 | aceptación E16 y A15; e2e E16 (con `E2E_MUTATE=1`) |
+| R22, R23 usuarios y login | E20 | e2e E20 (5 usuarios, escritorio y móvil) |
+| R26 «Revisar» | E17 | unit E17/A3; e2e E17 (se salta si no hay casos) |
+| R27 aciertos | — | `views.test.ts` precisión; e2e R27 |
+| R28 tiempo real | — | e2e R28 con dos sesiones |
+| R29 cambio de responsable | E11 | BD E11 |
+| R33 secretos | E19 | gitleaks en CI; hook `check_secrets` |
+| R34 precisión ≥ 45/50 | E18 | `pnpm eval`: 48/50, MAIL-017 correcto |
+| A6 nunca reclasificar | E2 | aceptación E2; BD: classified no vuelve a pending/failed |
+| A9 estado desde el detalle | — | e2e A9 |
 
 ## 5. Revisión
 Revisión independiente al cerrar la fase 4 con los subagentes de solo lectura (`.claude/agents/`).
@@ -79,4 +97,7 @@ Revisión independiente al cerrar la fase 4 con los subagentes de solo lectura (
 Un hallazgo de la revisión cambió el stub de pruebas: `auth.uid()` fallaba con claims vacíos, mientras que Supabase lo trata como NULL. Se alineó el stub con el comportamiento real.
 
 ## 6. Qué haría distinto
-_Fase 6._
+- **Comprobar las cuotas gratuitas con una llamada real antes de elegir proveedor.** Mistral parecía la mejor opción sobre el papel y su API ya exigía pago; lo descubrió el eval, no la investigación previa. Ahora el eval hace una llamada de prueba antes de gastar cuota.
+- **Escribir el oráculo (T1) antes que los primeros módulos**, como manda el método; aquí T3-T5 se adelantaron.
+- **Lanzar los e2e contra la BD real antes de dar una tarea por cerrada:** 10 fallos de la primera pasada eran del propio test (selectores, esperas) y se habrían visto antes.
+- **Separar desde el principio la base de la demo de la de pruebas**, para que los e2e no dejen historial en los datos que ve el revisor.
