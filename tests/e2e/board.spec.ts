@@ -8,14 +8,18 @@ test("E14 (R16) · Irene mueve MAIL-001 a «En curso» y al recargar sigue ahí"
   await login(page, IRENE);
   await moveTo(page, "MAIL-001", "new");
   await moveTo(page, "MAIL-001", "in_progress");
-  await page.reload();
-  await expect(column(page, "En curso").locator('article[data-ticket="MAIL-001"]')).toBeVisible();
-  // historial: evento de estado con su autora
-  await card(page, "MAIL-001").getByRole("link", { name: "Abrir" }).click();
-  await expect(page.getByText("Estado: Nuevo → En curso").last()).toBeVisible();
-  await expect(page.getByText(/Irene Salas ·/).first()).toBeVisible();
-  await page.goto("/board");
-  await moveTo(page, "MAIL-001", "new");
+  try {
+    await page.reload();
+    await expect(column(page, "En curso").locator('article[data-ticket="MAIL-001"]')).toBeVisible();
+    // historial: evento de estado con su autora
+    await card(page, "MAIL-001").getByRole("link", { name: "Abrir" }).click();
+    await page.waitForURL(/\/tickets\//, { timeout: 30_000 }); // la primera visita compila la ruta en `pnpm dev`
+    await expect(page.getByText("Estado: Nuevo → En curso").last()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/Irene Salas ·/).first()).toBeVisible();
+  } finally {
+    await page.goto("/board");
+    await moveTo(page, "MAIL-001", "new");
+  }
 });
 
 test("R14 · el tablero de Irene solo tiene tickets de Incidencias", async ({ page }) => {
