@@ -32,7 +32,7 @@ Responde siempre en español en "reason" (una o dos frases) y "summary" (una lí
 
 /** El correo va delimitado y neutralizado: no puede cerrar el bloque de datos. */
 export function buildUserPrompt(email: PromptEmail): string {
-  const clean = (s: string) => s.replace(/<\/?correo>/gi, "[etiqueta eliminada]");
+  const clean = (s: string) => s.replace(/<\s*\/?\s*correo\b[^>]*>/gi, "[etiqueta eliminada]");
   return `<correo>
 Remitente: ${clean(email.fromName)} <${clean(email.fromEmail)}>
 Asunto: ${clean(email.subject)}
