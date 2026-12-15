@@ -64,7 +64,18 @@ Evidencia de cada vuelta de hooks: `.claude/logs/test-runs.log`.
 _Se completa en la fase 4: requisito → escenario → test._
 
 ## 5. Revisión
-_Fase 5._
+Revisión independiente al cerrar la fase 4 con los subagentes de solo lectura (`.claude/agents/`).
+
+| Revisor | Veredicto | Hallazgos altos/medios | Qué se hizo |
+| --- | --- | --- | --- |
+| spec-reviewer | Cambios necesarios | **Alta** A9: el admin no podía mover estados desde el detalle | Selector de estado en el detalle + e2e A9 |
+| | | **Media** A6 (carrera): `markFailed` podía pisar un ticket ya clasificado | Filtro en `markFailed` y, como control, trigger `tickets_classification_guard` en BD (migración `…120000_hardening`) con test |
+| | | **Media** A6 sin test que fallase si se rompía la protección | Tests de BD: classified → failed/pending se rechaza |
+| | | **Media** E7: el camino pending → classified no tenía test en BD | Test de BD: responsable, «Nuevo» y evento `classified` |
+| | | **Media** R22: credenciales fuera del README | Se cierra en T20 (README final) |
+| security-reviewer | Sin objeciones (6 bajos) | — | Aplicados: delimitador del correo robusto a variantes (+5 tests), `revoke execute` de las funciones security definer a `anon`. Anotados sin aplicar: límite A15 no atómico (solo admin), TLS sin verificar en `scripts/migrate.ts` (herramienta local), regla de rol del trigger por lista negra (no explotable con los grants actuales) |
+
+Un hallazgo de la revisión cambió el stub de pruebas: `auth.uid()` fallaba con claims vacíos, mientras que Supabase lo trata como NULL. Se alineó el stub con el comportamiento real.
 
 ## 6. Qué haría distinto
 _Fase 6._
