@@ -10,7 +10,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "acceptance": "vitest run --project acceptance --project db --project unit"
+    "acceptance": "vitest run --project acceptance --project db --project unit",
+    "seed": "tsx --conditions=react-server --env-file=.env.local scripts/seed.ts",
+    "import": "tsx --conditions=react-server --env-file=.env.local scripts/import.ts",
+    "eval": "tsx --conditions=react-server --env-file=.env.local scripts/eval.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.139",
@@ -37,6 +40,7 @@
     "eslint-config-next": "16.5.1",
     "pg": "^8.23.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
