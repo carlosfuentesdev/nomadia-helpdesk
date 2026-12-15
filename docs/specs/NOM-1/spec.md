@@ -29,7 +29,7 @@ responsable de ese equipo y permite seguir su estado hasta que se resuelve. Un a
 
 ### Entrada de tickets
 - **R1.** Los 50 correos de `data/emails.json` se convierten en tickets pasando por el clasificador. Los datos de partida no llevan categoría.
-- **R2.** La importación se lanza desde la vista de administración y desde un script documentado (`pnpm import`). Repetirla no duplica tickets.
+- **R2.** La importación se lanza desde la vista de administración y desde un script documentado (`pnpm run import:emails`). Repetirla no duplica tickets.
 - **R3.** El ticket conserva el correo original completo: remitente (nombre y email), asunto, cuerpo y fecha de recepción, y su origen (`email` o `manual`).
 - **R4.** En la URL desplegada, los 50 correos ya están importados y clasificados.
 

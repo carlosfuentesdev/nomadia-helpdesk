@@ -26,7 +26,7 @@
       "Bash(git push:*)",
       "Bash(git tag:*)",
       "Bash(pnpm add:*)",
-      "Bash(pnpm import:*)",
+      "Bash(pnpm run import:emails*)",
       "Bash(pnpm seed:*)",
       "Bash(supabase db push:*)",
       "Bash(npx supabase db push:*)",

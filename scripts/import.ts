@@ -1,4 +1,4 @@
-// T10 · Importación documentada (R2): pnpm import. Idempotente: repetirla no duplica.
+// T10 · Importación documentada (R2): pnpm run import:emails (ojo: `pnpm import` a secas es un comando de pnpm que reescribe el lockfile). Idempotente: repetirla no duplica.
 import emails from "../data/emails.json";
 import { aiSdkGenerate, configuredChain } from "@/classifier/providers";
 import { createAdminClient } from "@/lib/supabase-admin";
