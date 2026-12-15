@@ -11,6 +11,7 @@ export default defineConfig({
     projects: [
       { extends: true, test: { name: "unit", include: ["tests/unit/**/*.test.ts"], environment: "node" } },
       { extends: true, test: { name: "hooks", include: ["tests/hooks/**/*.test.ts"], environment: "node" } },
+      { extends: true, test: { name: "acceptance", include: ["tests/acceptance/**/*.test.ts"], environment: "node" } },
       {
         extends: true,
         test: {
