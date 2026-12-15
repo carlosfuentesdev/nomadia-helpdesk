@@ -27,6 +27,7 @@ Spec activa: `docs/specs/NOM-1/spec.md` · Plan: `docs/specs/NOM-1/plan.md` · A
 - Oráculo (determinista, LLM simulado): `pnpm acceptance`
 - Precisión con LLM real contra el oráculo humano: `pnpm eval` (consume cuota: no en bucle)
 - App: `pnpm dev`
+- Contra Supabase remoto (piden confirmación): `pnpm migrate` · `pnpm seed` · `pnpm run import:emails` (nunca `pnpm import`: es un comando de pnpm que reescribe el lockfile) · `pnpm e2e`
 
 ## Antes de modificar
 - Lee la tarea en `plan.md` y sus requisitos R# y escenarios E# en la spec. Solo lo que pide la tarea.
