@@ -9,10 +9,10 @@ end $$;
 create schema if not exists auth;
 create table if not exists auth.users (id uuid primary key, email text unique);
 create or replace function auth.uid() returns uuid language sql stable as $$
-  select nullif(current_setting('request.jwt.claims', true)::jsonb ->> 'sub', '')::uuid
+  select nullif(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub', '')::uuid
 $$;
 create or replace function auth.role() returns text language sql stable as $$
-  select coalesce(current_setting('request.jwt.claims', true)::jsonb ->> 'role', current_user)
+  select coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', current_user)
 $$;
 grant usage on schema auth to authenticated, service_role;
 grant execute on function auth.uid(), auth.role() to authenticated, service_role;
