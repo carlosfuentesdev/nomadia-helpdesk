@@ -55,7 +55,8 @@ export class SupabaseStore implements TicketStore {
     const { error } = await this.db
       .from("tickets")
       .update({ classification_status: "failed", classification_error: message, classification_attempts: attempts })
-      .eq("id", id);
+      .eq("id", id)
+      .neq("classification_status", "classified"); // A6: si otra ejecución ya lo clasificó, no se toca
     if (error) throw error;
   }
 
