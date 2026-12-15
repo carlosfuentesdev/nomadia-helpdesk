@@ -1,6 +1,6 @@
 # ADR-004 · Cadena de proveedores LLM gratuitos
 
-**Estado:** Aceptado · 2026-12-15 · `pnpm eval` 48/50 con Gemini Flash-Lite
+**Estado:** Aceptado · 2026-12-15 · `pnpm eval` 48/50 y, tras la revisión, 49/50 con Gemini Flash-Lite
 
 ## Contexto
 Sin coste para el candidato ni riesgo de abuso de una key de pago. Cuotas gratuitas (dic. 2026): Mistral 1 req/s y 1.000 M tokens/mes; Gemini Flash-Lite ~15 RPM y ~500/día; Groq gpt-oss-120b 10 RPM y 100/día; Cerebras 5 RPM. Necesidad estimada: ~700 peticiones el día de desarrollo, 100–200 durante la evaluación.
@@ -26,3 +26,6 @@ El modelo final se elige por precisión contra `eval/gold.json` (R34), no solo p
 | Fallos | MAIL-041: `incidencias` en vez de `reservas` (dudoso del oráculo) · MAIL-038: 503 «high demand» en ambos intentos, sin respaldo → «Sin clasificar» con reintento |
 
 Consecuencia: el riesgo principal no es la precisión sino la disponibilidad del nivel gratuito. Mitigación: añadir `GROQ_API_KEY` activa el respaldo sin cambiar código (R10); los fallos quedan visibles y reintentables (R8, R21).
+
+## Repetición tras la revisión (2026-12-15, `eval/reports/2026-12-15T12-14-18-588Z.json`)
+49/50 (98 %), sin fallos de cadena, MAIL-017 correcto. Único fallo: MAIL-041 (`incidencias` en vez de `reservas`, confianza 0,95), dudoso del oráculo. La latencia medida (p50 12,3 s) incluye la espera del limitador de ritmo del propio eval (3 en paralelo, 1 petición cada 4,1 s para la cuota gratuita); no es el tiempo de respuesta del modelo.

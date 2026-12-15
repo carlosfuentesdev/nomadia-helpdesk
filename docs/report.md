@@ -7,7 +7,7 @@ Se mantiene al día en cada fase, no al final. Método: spec-driven development 
 | Decisión | Quién la propuso | Alternativas | Por qué se decidió así |
 | --- | --- | --- | --- |
 | Monolito Next.js en Vercel (ADR-001) | Agente | Backend en Render | Stack impuesto; una pieza menos |
-| LLM gratuito con cadena configurable (ADR-004) | Carlos (sin keys de pago) + agente (cuotas) | Key de pago, AI Gateway | Sin coste ni riesgo de abuso. Mistral era el principal por cuota; el primer eval reveló que su API ya exige pay-as-you-go → Gemini Flash-Lite principal, solo cambiando `LLM_CHAIN` (48/50) |
+| LLM gratuito con cadena configurable (ADR-004) | Carlos (sin keys de pago) + agente (cuotas) | Key de pago, AI Gateway | Sin coste ni riesgo de abuso. Mistral era el principal por cuota; el primer eval reveló que su API ya exige pay-as-you-go → Gemini Flash-Lite principal, solo cambiando `LLM_CHAIN` (48/50, y 49/50 tras endurecer el prompt) |
 | Oráculo humano protegido (ADR-005) | Agente, a partir del método del máster | Sin set propio | Medir precisión sin que el agente pueda ajustar el examen |
 | 18 aclaraciones del enunciado (spec §Aclaraciones) | Agente las detecta, Carlos decide | Ver spec | El agente no decide reglas de negocio |
 | Etiquetado de los 50 correos | Agente propone, Carlos valida | — | 9 dudosos documentados con su criterio |
@@ -57,6 +57,7 @@ Principio (Unidad 3): **una instrucción no es un control**. Lo que debe cumplir
 | Eval 1 (T11) | 0/50: 402 `billing_no_api_budget_configured` de Mistral en las 50 llamadas; el informe no guardaba el motivo y se diagnosticó a mano | El eval guarda el motivo de cada fallo y hace una llamada previa que cancela si la cadena no responde (exit 2) |
 | Eval 2 (T11) | 48/50 con Gemini Flash-Lite; MAIL-041 mal clasificado, MAIL-038 sin clasificar por 503 sin respaldo | ADR-004 aceptado; sin tocar el prompt para no sobreajustar a 1 fallo de un caso dudoso |
 | Despliegue (T19) | El plan preveía un proyecto Supabase de producción aparte; Carlos decide usar el proyecto ya migrado y validado (e2e 20/20) para la demo, por plazo | Desviación registrada; el proyecto de demo se mantiene activo con el cron diario |
+| Eval 3 (tras la revisión) | La regla «tras tocar el prompt, `classify-eval`» obliga a repetir el eval aunque el cambio (neutralizar variantes de `<correo>`) no afecte a los 50 | 49/50, sin fallos de cadena; MAIL-041 sigue siendo el único fallo (dudoso). Informe versionado en `eval/reports/` |
 | Orden de tareas | T3-T5 se implementaron antes que T1-T2 (oráculo escrito después de los primeros módulos) | Anotado como desviación; el oráculo se escribió antes de los servicios T9-T10 |
 
 Los hooks registran cada vuelta en `.claude/logs/test-runs.log` (local, fuera del repo); esta tabla resume lo relevante.
@@ -78,7 +79,7 @@ Los hooks registran cada vuelta en `.claude/logs/test-runs.log` (local, fuera de
 | R28 tiempo real | — | e2e R28 con dos sesiones |
 | R29 cambio de responsable | E11 | BD E11 |
 | R33 secretos | E19 | gitleaks en CI; hook `check_secrets` |
-| R34 precisión ≥ 45/50 | E18 | `pnpm eval`: 48/50, MAIL-017 correcto |
+| R34 precisión ≥ 45/50 | E18 | `pnpm eval`: 49/50, MAIL-017 correcto (`eval/reports/2026-12-15T12-14-18-588Z.json`) |
 | A6 nunca reclasificar | E2 | aceptación E2; BD: classified no vuelve a pending/failed |
 | A9 estado desde el detalle | — | e2e A9 |
 

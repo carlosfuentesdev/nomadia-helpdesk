@@ -16,4 +16,4 @@ Revisores distintos de la sesión que escribió el código: subagentes de solo l
 | 10 | El trigger reconoce al sistema por «no authenticated» (lista negra) | security-reviewer | baja | rechazado | No explotable con los grants actuales; anotado para una migración futura | — |
 | 11 | Selectores ambiguos y limpieza sin esperar a la server action en e2e | e2e en el PC | media | aceptado | Eran fallos del test, no de la app | e221a8f · bfbe6d1 |
 
-Resultado final: 79 tests (unitarios, hooks, BD, aceptación) en verde; eval con LLM real 48/50; e2e 20/20 contra la URL pública.
+Resultado final: 79 tests (unitarios, hooks, BD, aceptación) en verde; eval con LLM real 49/50 tras los cambios de la revisión; e2e 20/20 contra la URL pública.
