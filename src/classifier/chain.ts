@@ -11,7 +11,7 @@ export const PROVIDERS = {
 export type ProviderId = keyof typeof PROVIDERS;
 export type ChainEntry = { provider: ProviderId; model: string };
 
-export const DEFAULT_CHAIN = "mistral:mistral-small-latest,google:gemini-flash-lite-latest,groq:openai/gpt-oss-120b";
+export const DEFAULT_CHAIN = "google:gemini-flash-lite-latest,groq:openai/gpt-oss-120b,mistral:mistral-small-latest";
 
 export function parseChain(raw: string | undefined, env: Record<string, string | undefined>): ChainEntry[] {
   const entries = (raw?.trim() || DEFAULT_CHAIN)
