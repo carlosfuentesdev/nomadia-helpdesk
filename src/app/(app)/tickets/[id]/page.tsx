@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { RecategorizeForm, RetryButton } from "@/components/admin-controls";
+import { RecategorizeForm, RetryButton, StatusSelect } from "@/components/admin-controls";
 import { CategoryBadge, Panel, ReviewBadge, Skeleton, StatusBadge } from "@/components/ui";
 import { CATEGORY_LABELS, isCategorySlug } from "@/domain/categories";
 import { formatDate, formatFullDate, formatPercent } from "@/domain/format";
@@ -56,6 +56,11 @@ async function TicketView({ params }: { params: Promise<{ id: string }> }) {
         </div>
 
         <div className="space-y-4">
+          {t.classification_status === "classified" && (
+            <Panel title="Estado">
+              <StatusSelect id={t.id} status={t.status} />
+            </Panel>
+          )}
           <Panel title="Clasificación">
             {t.classification_status === "classified" ? (
               <dl className="space-y-2 text-sm">

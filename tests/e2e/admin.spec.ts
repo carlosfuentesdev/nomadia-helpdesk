@@ -55,3 +55,16 @@ test("R27 · la pantalla de aciertos muestra precisión y corregidos", async ({ 
   await expect(page.getByText("Precisión", { exact: true })).toBeVisible();
   await expect(page.getByText("Corregidos", { exact: true })).toBeVisible();
 });
+
+test("A9 · el admin cambia el estado desde el detalle y queda en el historial", async ({ page }) => {
+  await page.goto("/admin?category=incidencias");
+  await page.locator('tbody tr[data-ticket="MAIL-001"] a').click();
+  await page.waitForURL(/\/tickets\//, { timeout: 30_000 });
+  const select = page.getByRole("combobox", { name: "Estado del ticket" });
+  await select.selectOption("resolved");
+  await expect(page.getByText("Estado actualizado")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Estado: Nuevo → Resuelto").last()).toBeVisible();
+  await page.getByRole("combobox", { name: "Estado del ticket" }).selectOption("new");
+  await expect(page.getByText("Estado actualizado")).toBeVisible();
+});

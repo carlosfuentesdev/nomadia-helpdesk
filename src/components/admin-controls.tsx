@@ -1,6 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
-import { changeOwner, importAllEmails, recategorize, retryClassification } from "@/app/actions";
+import { changeOwner, importAllEmails, moveTicket, recategorize, retryClassification } from "@/app/actions";
+import { STATUS_LABELS, TICKET_STATUSES, type TicketStatus } from "@/domain/tickets";
 import { CATEGORY_LABELS, CATEGORY_SLUGS, type CategorySlug } from "@/domain/categories";
 
 function useAction() {
@@ -78,6 +79,21 @@ export function ImportButton() {
         className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100 disabled:opacity-50">
         {pending ? "Importando…" : "Importar correos"}
       </button>
+    </span>
+  );
+}
+
+/** A9: el admin (y el responsable) cambian el estado desde el detalle. RLS decide quién puede. */
+export function StatusSelect({ id, status }: { id: string; status: TicketStatus }) {
+  const { pending, run, feedback } = useAction();
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      <select aria-label="Estado del ticket" defaultValue={status} disabled={pending}
+        onChange={(e) => { const v = e.target.value; run(() => moveTicket(id, v), "Estado actualizado"); }}
+        className="rounded-md border border-slate-300 px-2 py-1 text-sm">
+        {TICKET_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
+      </select>
+      {feedback}
     </span>
   );
 }
