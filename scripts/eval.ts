@@ -34,6 +34,7 @@ async function run(chain: ChainEntry[]): Promise<{ items: EvalItem[]; score: Eva
       confidence: r.ok ? r.data.confidence : null,
       latencyMs: Date.now() - t0,
       provider: r.ok ? `${r.provider}:${r.model}` : null,
+      ...(r.ok ? {} : { error: r.error }),
     });
   });
   items.sort((a, b) => a.id.localeCompare(b.id));
@@ -44,7 +45,7 @@ function print(label: string, s: EvalScore) {
   console.log(`\n== ${label}`);
   console.log(`Aciertos ${s.correct}/${s.total} (${(s.accuracy * 100).toFixed(1)} %) · objetivo ${EVAL_TARGET} · fallos de cadena ${s.failures}`);
   console.log(`Latencia p50 ${s.p50} ms · p95 ${s.p95} ms · MAIL-017 ${s.mustPassOk ? "OK" : "FALLA"} · ${s.passed ? "APROBADO" : "NO APROBADO"}`);
-  for (const m of s.misses) console.log(`  ✗ ${m.id}: esperado ${m.expected}, obtenido ${m.got ?? "(sin clasificar)"}`);
+  for (const m of s.misses) console.log(`  ✗ ${m.id}: esperado ${m.expected}, obtenido ${m.got ?? "(sin clasificar)"}${m.error ? ` · ${m.error.slice(0, 160)}` : ""}`);
 }
 
 async function main() {
@@ -53,6 +54,18 @@ async function main() {
     console.error("LLM_CHAIN vacía o sin keys: nada que evaluar.");
     process.exit(2);
   }
+  // Comprobación previa con un solo correo: si la cadena no responde (key sin plan, 402/401/429…),
+  // se para aquí en vez de gastar ~100 llamadas en fallos.
+  const probe = emails[0]!;
+  const pre = await classifyWithChain(
+    { system, prompt: buildUserPrompt({ fromName: probe.from_name, fromEmail: probe.from_email, subject: probe.subject, body: probe.body }) },
+    { chain, generate: aiSdkGenerate, attemptsPerProvider: 1 },
+  );
+  if (!pre.ok) {
+    console.error(`La cadena no responde; eval cancelado antes de empezar.\n${pre.error}`);
+    process.exit(2);
+  }
+
   const report: Record<string, unknown> = { date: new Date().toISOString(), chain: chain.map(chainLabel) };
 
   const main = await run(chain);

@@ -10,6 +10,7 @@ export type EvalItem = {
   confidence: number | null;
   latencyMs: number;
   provider: string | null;
+  error?: string; // motivo cuando la cadena falla (p. ej. 402/429 del proveedor)
 };
 
 export type Confusion = Record<CategorySlug, Record<CategorySlug | "none", number>>;
@@ -19,7 +20,7 @@ export type EvalScore = {
   correct: number;
   accuracy: number;
   failures: number;
-  misses: { id: string; expected: CategorySlug; got: CategorySlug | null }[];
+  misses: { id: string; expected: CategorySlug; got: CategorySlug | null; error?: string }[];
   confusion: Confusion;
   p50: number;
   p95: number;
@@ -43,7 +44,7 @@ export function score(items: EvalItem[], target = EVAL_TARGET): EvalScore {
   for (const it of items) {
     confusion[it.expected][it.got ?? "none"]++;
     if (it.got === it.expected) correct++;
-    else misses.push({ id: it.id, expected: it.expected, got: it.got });
+    else misses.push({ id: it.id, expected: it.expected, got: it.got, ...(it.error ? { error: it.error } : {}) });
   }
   const mustPassOk = MUST_PASS.every((id) => {
     const it = items.find((x) => x.id === id);
