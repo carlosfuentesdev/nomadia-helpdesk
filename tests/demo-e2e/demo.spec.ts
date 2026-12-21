@@ -77,3 +77,16 @@ test("responsable: solo lo suyo, mover se guarda y el admin lo ve sin recargar",
   await expect(page).toHaveURL(/\/login$/);
   await other.close();
 });
+
+test("salir no cierra la sesión de otro visitante que entró con el mismo usuario", async ({ page, browser }) => {
+  const other = await browser.newContext();
+  const visitor = await other.newPage();
+  await enter(page, /Marc Oliver/, /\/board$/);
+  await enter(visitor, /Marc Oliver/, /\/board$/);
+  await visitor.getByRole("button", { name: "Salir" }).click();
+  await expect(visitor).toHaveURL(/\/login$/);
+  await page.reload();
+  await expect(page).toHaveURL(/\/board$/);
+  await expect(page.locator("article").first()).toBeVisible();
+  await other.close();
+});
