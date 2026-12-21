@@ -151,7 +151,8 @@ Resultado del 15-12-2026 con `gemini-flash-lite-latest`:
 - Un trigger impide que un ticket ya clasificado se reclasifique o pierda la
   propuesta original del modelo.
 
-**La demo pública** sirve los resultados grabados de la evaluación. No tiene base
+**La demo pública** sirve las clasificaciones que guardó la
+aplicación al importar los correos, las mismas que en la evaluación. No tiene base
 de datos, claves ni contraseñas, y rechaza en el servidor cualquier acción que
 escriba. Se eligió así por dos razones: publicar una cuenta de administrador
 permitiría a cualquiera alterar los datos, y las condiciones de la API de Gemini
@@ -164,7 +165,7 @@ El desarrollo se hizo con Claude Code, guiado por una especificación: 34
 requisitos, 20 escenarios y 18 aclaraciones que el agente detectó y decidió una
 persona.
 
-- **84 tests automáticos** en integración continua: dominio y clasificador,
+- **85 tests automáticos** en integración continua: dominio y clasificador,
   aceptación con un modelo simulado, y migraciones, triggers y permisos contra
   un Postgres real. La demo se prueba aparte, con el build de producción y un
   navegador, en escritorio y móvil.
