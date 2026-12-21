@@ -1,10 +1,12 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./env";
 
 /** Cliente con la sesión del usuario: todas las consultas pasan por RLS. */
 export async function createSessionClient() {
+  await connection(); // la librería lee la hora: solo puede hacerlo al atender una petición
   const store = await cookies();
   return createServerClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     cookies: {
