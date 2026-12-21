@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import report from "../../eval/reports/2026-12-15T12-14-18-588Z.json";
 import { DEMO_USERS } from "../../scripts/demo-users";
 import { accuracyReport } from "@/domain/admin";
 import { demoCategories, demoProfiles, demoTicket, demoTickets } from "@/demo/data";
@@ -36,6 +37,15 @@ describe("datos de la demo", () => {
     const fixed = all.filter((t) => t.category !== t.ai_category);
     expect(fixed.map((t) => t.source_ref)).toEqual(["MAIL-041"]);
     expect(demoTicket(admin, fixed[0]!.id)?.events.map((e) => e.type)).toEqual(["classified", "category"]);
+  });
+
+  it("lo grabado coincide con el eval versionado y trae motivo y resumen", () => {
+    const got = new Map(demoTickets(admin).map((t) => [t.source_ref, t]));
+    for (const i of report.chainResult.items) {
+      expect(got.get(i.id)?.ai_category).toBe(i.got);
+      expect(got.get(i.id)?.ai_reason).toBeTruthy();
+      expect(got.get(i.id)?.ai_summary).toBeTruthy();
+    }
   });
 
   it("cada responsable ve solo lo suyo y sin usuario no se ve nada", () => {

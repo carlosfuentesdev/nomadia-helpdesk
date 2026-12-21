@@ -9,7 +9,7 @@ La aplicación completa necesita Supabase y un LLM. Para la prueba bastaba con p
 - Las condiciones de la API de Gemini exigen el servicio de pago para ofrecer una aplicación a usuarios del Espacio Económico Europeo, y este proyecto usa el nivel gratuito.
 
 ## Decisión
-Con `NEXT_PUBLIC_DEMO=1` la aplicación sirve datos grabados, versionados en el repositorio: los correos de `data/emails.json`, la respuesta del modelo en `eval/reports/` y la etiqueta humana de `eval/gold.json`. Se elige usuario sin contraseña. Las acciones que escriben se rechazan en el servidor, no solo se ocultan. El despliegue no tiene claves.
+Con `NEXT_PUBLIC_DEMO=1` la aplicación sirve datos grabados, versionados en el repositorio: los correos de `data/emails.json`, la clasificación guardada por la aplicación al importarlos (`src/demo/recorded.json`) y la etiqueta humana de `eval/gold.json`. Se elige usuario sin contraseña. Las acciones que escriben se rechazan en el servidor, no solo se ocultan. El despliegue no tiene claves.
 
 Se descartó un segundo proyecto de Supabase con permisos de solo lectura: seguiría habiendo cuentas compartidas que gestionar y un servicio más que mantener despierto.
 

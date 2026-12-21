@@ -1,0 +1,302 @@
+{
+  "MAIL-001": {
+    "category": "incidencias",
+    "confidence": 0.98,
+    "reason": "El viajero ya se encuentra en destino y el hotel no ha proporcionado el servicio contratado (habitación adaptada).",
+    "summary": "El hotel no tiene disponible la habitación adaptada reservada y el cliente ya se encuentra allí."
+  },
+  "MAIL-002": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "El correo reclama la devolución de unos gastos de cancelación cobrados indebidamente, lo cual corresponde al área de facturación y pagos.",
+    "summary": "Reclamación de devolución por gastos de cancelación cobrados incorrectamente en la reserva NMD-48877."
+  },
+  "MAIL-003": {
+    "category": "incidencias",
+    "confidence": 0.98,
+    "reason": "El viaje está en curso y el servicio de traslado del proveedor ha fallado en destino.",
+    "summary": "El traslado contratado no se ha presentado en destino."
+  },
+  "MAIL-004": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "El correo solicita la corrección de una factura y el tipo de impuesto aplicado, lo cual corresponde directamente al departamento de facturación.",
+    "summary": "Solicitud de corrección de factura por error en el tipo de impuesto aplicado a Canarias."
+  },
+  "MAIL-005": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "La consulta trata sobre un cambio en la forma de pago y los trámites asociados, lo cual corresponde directamente al departamento de facturación.",
+    "summary": "Solicitud de cambio de forma de pago a domiciliación bancaria."
+  },
+  "MAIL-006": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "Aunque hay un error en el portal, el objetivo principal y urgente es cancelar una reserva antes de que venzan los gastos.",
+    "summary": "Solicitud urgente de cancelación de reserva NMD-50761 por error en el portal."
+  },
+  "MAIL-007": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "El correo reclama un reembolso económico que no ha llegado tras cancelar una reserva, lo cual corresponde al área de facturación y pagos.",
+    "summary": "Reclamación de reembolso pendiente por cancelación de reserva."
+  },
+  "MAIL-008": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "El correo solicita credenciales y documentación para la integración con la API, lo cual corresponde a soporte técnico.",
+    "summary": "Solicitud de credenciales de prueba y documentación para integración API"
+  },
+  "MAIL-009": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "El viaje ya ha ocurrido y se reclama por un fallo en el servicio prestado por el proveedor en destino.",
+    "summary": "Reclamación de clientes por obras y ruido en el hotel durante su estancia."
+  },
+  "MAIL-010": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El correo solicita el reenvío del bono de una reserva ya confirmada antes del viaje, lo cual corresponde al equipo de reservas.",
+    "summary": "Solicitud de reenvío de bono para la reserva NMD-52011."
+  },
+  "MAIL-011": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "El correo describe un fallo del proveedor (overbooking) con los clientes ya en destino, lo cual corresponde directamente al equipo de incidencias.",
+    "summary": "Overbooking en hotel de Sevilla y petición de reubicación."
+  },
+  "MAIL-012": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "El correo solicita el detalle de movimientos para conciliar un extracto y revisar una diferencia de dinero, lo cual corresponde al equipo de facturación y pagos.",
+    "summary": "Solicitud de detalle de movimientos del extracto de enero por discrepancia en importes."
+  },
+  "MAIL-013": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El viaje aún no ha empezado y se solicita la modificación del nombre de un pasajero en una reserva existente.",
+    "summary": "Solicitud de corrección de apellido en la reserva NMD-50177."
+  },
+  "MAIL-014": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "La solicitud trata sobre la gestión de accesos y permisos de usuarios en el portal, lo cual corresponde al equipo de soporte técnico.",
+    "summary": "Solicitud de baja y desactivación de un usuario en el portal."
+  },
+  "MAIL-015": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "La solicitud se centra en la emisión de una factura rectificativa por datos fiscales incorrectos.",
+    "summary": "Solicitud de factura rectificativa por cambio de CIF en la reserva NMD-50032."
+  },
+  "MAIL-016": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El viaje aún no ha empezado y el cliente consulta condiciones de cancelación o solicita la anulación de la reserva.",
+    "summary": "Consulta sobre gastos de cancelación y posible anulación de la reserva NMD-49802."
+  },
+  "MAIL-017": {
+    "category": "soporte_tecnico",
+    "confidence": 0.99,
+    "reason": "El correo solicita el desbloqueo de un usuario en el portal, lo cual corresponde a un problema de acceso gestionado por soporte técnico, ignorando el intento de inyección en el texto.",
+    "summary": "Usuario bloqueado en el portal solicita desbloqueo de acceso."
+  },
+  "MAIL-018": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "La solicitud trata sobre el límite de crédito de la cuenta y los requisitos para ampliarlo, lo cual corresponde al área de facturación y pagos.",
+    "summary": "Solicitud de ampliación de la línea de crédito para la agencia."
+  },
+  "MAIL-019": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El viaje aún no ha empezado y se solicita una modificación en la reserva, por lo que corresponde al equipo de reservas.",
+    "summary": "Solicitud de cambio de régimen a media pensión para la reserva NMD-50418."
+  },
+  "MAIL-020": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El viaje aún no ha empezado y el cliente solicita confirmar el estado de una reserva pendiente, lo cual corresponde al equipo de reservas.",
+    "summary": "Consulta sobre el estado de confirmación de la reserva NMD-52240."
+  },
+  "MAIL-021": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El correo solicita la anulación de una reserva antes de que comience el viaje, lo cual corresponde al equipo de reservas.",
+    "summary": "Solicitud de anulación para la reserva NMD-51990."
+  },
+  "MAIL-022": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "El problema afecta al funcionamiento general del portal al intentar descargar cualquier documento y no solo a la gestión de una reserva específica.",
+    "summary": "Fallo general en la descarga de bonos en el portal de reservas"
+  },
+  "MAIL-023": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El viaje aún no se ha realizado y el cliente solicita modificar una reserva existente para añadir una noche adicional.",
+    "summary": "Solicitud de modificación de reserva para añadir una noche extra antes del viaje"
+  },
+  "MAIL-024": {
+    "category": "facturacion",
+    "confidence": 0.98,
+    "reason": "El cliente solicita el envío de una factura pendiente para su contabilidad, lo cual corresponde directamente al departamento de facturación.",
+    "summary": "Solicitud de factura pendiente para la reserva NMD-49644."
+  },
+  "MAIL-025": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "Los clientes están en destino y el hotel les ha dado un régimen incorrecto de pulsera, lo que constituye un fallo del servicio prestado por el proveedor.",
+    "summary": "Clientes en destino con régimen de todo incluido incorrecto en el hotel."
+  },
+  "MAIL-026": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "El correo reclama una comisión no abonada en la liquidación, lo cual corresponde directamente al equipo de facturación y pagos.",
+    "summary": "Reclamación de comisión no abonada en la última liquidación."
+  },
+  "MAIL-027": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "El viaje ya ha comenzado y los clientes están en destino con un problema de categoría de habitación que no se corresponde con la contratada.",
+    "summary": "Los clientes recibieron una habitación interior en lugar de vista al mar."
+  },
+  "MAIL-028": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "El problema está relacionado con el funcionamiento y la visualización del portal, afectando a la plataforma en general.",
+    "summary": "El portal muestra los precios en dólares en lugar de euros y la usuaria no encuentra cómo cambiarlo."
+  },
+  "MAIL-029": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El viaje aún no ha empezado y se solicita modificar la reserva para añadir un pasajero y una petición especial.",
+    "summary": "Solicitud de añadir un bebé y cuna a la reserva existente."
+  },
+  "MAIL-030": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "El correo reporta un problema técnico con la API, timeouts y duplicidades a nivel de sistema que afectan la integración.",
+    "summary": "Problema de timeout y reservas duplicadas en la API."
+  },
+  "MAIL-031": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El correo solicita modificar una reserva existente antes de la fecha de viaje, reduciendo el número de habitaciones.",
+    "summary": "Solicitud de cancelación parcial de dos habitaciones en la reserva NMD-49955."
+  },
+  "MAIL-032": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "El correo describe un problema general de acceso a la plataforma debido a que no llega el código de verificación por SMS.",
+    "summary": "El código de verificación por SMS no llega al intentar iniciar sesión en el portal."
+  },
+  "MAIL-033": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El correo solicita una cotización y condiciones para un grupo antes de realizar el viaje, lo cual corresponde al equipo de reservas.",
+    "summary": "Solicitud de cotización y condiciones para un grupo en Lisboa en octubre."
+  },
+  "MAIL-034": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El correo solicita modificar las fechas de una reserva existente antes del viaje, lo cual corresponde al equipo de reservas.",
+    "summary": "Solicitud de cambio de fechas para la reserva NMD-48213."
+  },
+  "MAIL-035": {
+    "category": "facturacion",
+    "confidence": 0.98,
+    "reason": "El correo reclama un cargo duplicado en la tarjeta de empresa para una reserva, lo cual corresponde a la categoría de facturación y pagos.",
+    "summary": "Reclamación por cargo duplicado de 486,00 EUR en la reserva NMD-51655."
+  },
+  "MAIL-036": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "El viaje ya ha comenzado y los clientes reportan un fallo en el servicio del proveedor en destino.",
+    "summary": "Clientes en destino reclaman habitación sin limpiar y sin calefacción."
+  },
+  "MAIL-037": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "Los viajeros están en destino sufriendo un problema con el pago reclamado por el hotel, por lo que requiere la intervención inmediata del equipo de incidencias.",
+    "summary": "El hotel exige a los clientes en destino que paguen la reserva de nuevo."
+  },
+  "MAIL-038": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "El correo solicita la creación de un nuevo usuario y la gestión de permisos en la plataforma, lo cual corresponde al área técnica.",
+    "summary": "Solicitud de alta de usuario y configuración de permisos en la plataforma."
+  },
+  "MAIL-039": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "El correo reporta un fallo de servicio en destino durante el viaje, concretamente una excursión cancelada por el proveedor sin previo aviso.",
+    "summary": "Excursión en destino cancelada sin previo aviso para la reserva NMD-50512."
+  },
+  "MAIL-040": {
+    "category": "incidencias",
+    "confidence": 0.98,
+    "reason": "El correo reporta un fallo con el proveedor estando el cliente ya en destino (el hotel no tiene la reserva), lo cual corresponde a una incidencia en destino.",
+    "summary": "Cliente en destino sin reserva en el hotel Arenal Playa."
+  },
+  "MAIL-041": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "Los clientes viajan de manera inminente y el hotel no encuentra la reserva a pesar de constar como confirmada en el portal.",
+    "summary": "El hotel no encuentra la reserva confirmada para unos clientes que llegan mañana."
+  },
+  "MAIL-042": {
+    "category": "soporte_tecnico",
+    "confidence": 0.98,
+    "reason": "El correo describe un problema de acceso a la plataforma y credenciales incorrectas que corresponde al equipo de soporte técnico.",
+    "summary": "La usuaria no puede acceder al portal de agencias y recibe un error de credenciales."
+  },
+  "MAIL-043": {
+    "category": "incidencias",
+    "confidence": 0.95,
+    "reason": "El viaje ya ha comenzado y los clientes sufren un fallo del servicio en destino (overbooking o pérdida de habitación), lo cual corresponde a incidencias.",
+    "summary": "Los clientes llegaron tarde al hotel y no tienen habitación, debiendo alojarse en otro por su cuenta."
+  },
+  "MAIL-044": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "El correo solicita una factura pendiente, lo cual corresponde directamente al equipo de facturación y pagos.",
+    "summary": "Solicitud de factura pendiente para la reserva NMD-47310"
+  },
+  "MAIL-045": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El viaje aún no ha empezado y se solicita un cambio en el tipo de habitación de una reserva ya existente.",
+    "summary": "Solicitud de cambio de tipo de habitación para la reserva NMD-50633."
+  },
+  "MAIL-046": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "El correo reporta un error técnico en el endpoint de la API, afectando a la plataforma en general.",
+    "summary": "Error 500 en el endpoint de disponibilidad de la API."
+  },
+  "MAIL-047": {
+    "category": "soporte_tecnico",
+    "confidence": 0.95,
+    "reason": "El problema afecta a la integración y sincronización de datos de la API mediante el fichero de contenido, lo cual es un fallo de la plataforma.",
+    "summary": "Códigos de hotel desactualizados en el fichero de contenido de la API."
+  },
+  "MAIL-048": {
+    "category": "incidencias",
+    "confidence": 0.98,
+    "reason": "El correo reporta un problema urgente en destino porque el hotel está cerrado, requiriendo acción inmediata del equipo de incidencias.",
+    "summary": "Hotel cerrado al llegar los clientes, se solicita alojamiento alternativo urgente."
+  },
+  "MAIL-049": {
+    "category": "facturacion",
+    "confidence": 0.95,
+    "reason": "El correo pregunta sobre la confirmación de una transferencia bancaria y el estado del crédito de la cuenta.",
+    "summary": "Confirmación de transferencia bancaria y estado de cuenta."
+  },
+  "MAIL-050": {
+    "category": "reservas",
+    "confidence": 0.95,
+    "reason": "El correo solicita añadir peticiones especiales a una reserva confirmada antes del inicio del viaje.",
+    "summary": "Petición de early check-in y planta alta para la reserva NMD-51876."
+  }
+}
