@@ -1,12 +1,18 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { isDemo } from "@/demo/mode";
+import { demoUser } from "@/demo/session";
 import { createSessionClient } from "@/lib/supabase-server";
 
 export type Viewer = { id: string; email: string; fullName: string; role: "admin" | "owner" };
 
 /** Usuario de la sesión actual con su perfil. Solo para la interfaz: la autorización real es RLS (ADR-002). */
 export const getViewer = cache(async (): Promise<Viewer | null> => {
+  if (isDemo()) {
+    const u = await demoUser();
+    return u && { id: u.id, email: "", fullName: u.name, role: u.role };
+  }
   const db = await createSessionClient();
   const { data: auth } = await db.auth.getUser();
   if (!auth.user) return null;

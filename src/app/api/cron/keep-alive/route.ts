@@ -1,9 +1,11 @@
 import { timingSafeEqual } from "node:crypto";
+import { isDemo } from "@/demo/mode";
 import { createAdminClient } from "@/lib/supabase-admin";
 
 // Vercel Cron (vercel.json) llama aquí una vez al día: una consulta mínima evita que el
-// proyecto gratuito de Supabase se pause por 7 días de inactividad mientras se revisa la prueba.
+// proyecto gratuito de Supabase se pause por 7 días de inactividad.
 export async function GET(request: Request) {
+  if (isDemo()) return Response.json({ ok: true, demo: true }); // sin Supabase no hay nada que despertar
   const expected = process.env.CRON_SECRET;
   const given = request.headers.get("authorization") ?? "";
   const want = `Bearer ${expected}`;

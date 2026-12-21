@@ -15,7 +15,8 @@
     "import:emails": "tsx --conditions=react-server --env-file=.env.local scripts/import.ts",
     "eval": "tsx --conditions=react-server --env-file=.env.local scripts/eval.ts",
     "migrate": "tsx --env-file=.env.local scripts/migrate.ts",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "e2e:demo": "playwright test --config playwright.demo.config.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.139",

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { signOut } from "@/app/actions";
+import { isDemo } from "@/demo/mode";
 import { requireViewer } from "@/server/viewer";
 
 export async function AppHeader() {
   const v = await requireViewer();
   const links = v.role === "admin"
-    ? [["/admin", "Tickets"], ["/admin/new", "Nuevo ticket"], ["/admin/accuracy", "Aciertos"], ["/admin/categories", "Responsables"]]
+    ? [["/admin", "Tickets"], ...(isDemo() ? [] : [["/admin/new", "Nuevo ticket"]]), ["/admin/accuracy", "Aciertos"], ["/admin/categories", "Responsables"]]
     : [["/board", "Mi tablero"]];
   return (
     <header className="border-b border-slate-200 bg-white">
