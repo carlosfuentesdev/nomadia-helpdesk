@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const head = vi.fn(async () => ({ count: 4, error: null }));
+vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase-admin", () => ({ createAdminClient: () => ({ from: () => ({ select: head }) }) }));
 
 const { GET } = await import("@/app/api/cron/keep-alive/route");

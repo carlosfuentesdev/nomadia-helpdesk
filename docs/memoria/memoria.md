@@ -25,7 +25,7 @@ Lo que lo distingue:
 - **Un fallo del modelo no pierde tickets.** Quedan «Sin clasificar», a la vista
   del administrador y con un botón de reintento.
 
-**Demo:** <https://nomadia-helpdesk.vercel.app> (solo lectura, sin contraseña).
+**Demo:** <https://nomadia-helpdesk.vercel.app> (sin contraseña).
 **Repositorio:** <https://github.com/carlosfuentesdev/nomadia-helpdesk>
 
 **Origen.** Nació como prueba técnica de un proceso de selección. La empresa del
@@ -98,7 +98,7 @@ uso, clasificador y dominio puro.
 | 003 | Asignación por triggers | Cualquier vía de escritura asigna igual |
 | 004 | Cadena de proveedores configurable | Cambiar de modelo sin tocar código |
 | 005 | Etiquetas humanas protegidas | Quien ajusta el prompt no puede editar el examen |
-| 006 | Demo pública de solo lectura | Sin cuentas compartidas ni claves |
+| 006 | Demo pública sin contraseñas ni LLM | Que un visitante no pueda estropearla |
 
 # Clasificación
 
@@ -151,13 +151,14 @@ Resultado del 15-12-2026 con `gemini-flash-lite-latest`:
 - Un trigger impide que un ticket ya clasificado se reclasifique o pierda la
   propuesta original del modelo.
 
-**La demo pública** sirve las clasificaciones que guardó la
-aplicación al importar los correos, las mismas que en la evaluación. No tiene base
-de datos, claves ni contraseñas, y rechaza en el servidor cualquier acción que
-escriba. Se eligió así por dos razones: publicar una cuenta de administrador
-permitiría a cualquiera alterar los datos, y las condiciones de la API de Gemini
-exigen el servicio de pago para ofrecer una aplicación a usuarios del Espacio
-Económico Europeo. La clasificación en vivo se prueba en local.
+**La demo pública** usa su propia base de datos, con los mismos permisos, y
+parte de las clasificaciones que guardó la aplicación al importar los correos. Se
+entra eligiendo un usuario: el servidor abre la sesión con un enlace de un solo
+uso y nadie conoce las contraseñas. Un visitante puede mover tickets y corregir
+categorías, pero no escribir textos; hay un máximo de 300 cambios por usuario y
+hora, y los datos se restauran cada día. La clasificación en vivo está
+desactivada porque las condiciones de la API de Gemini exigen el servicio de
+pago para ofrecer una aplicación a usuarios del Espacio Económico Europeo.
 
 # Calidad y método
 
@@ -165,10 +166,10 @@ El desarrollo se hizo con Claude Code, guiado por una especificación: 34
 requisitos, 20 escenarios y 18 aclaraciones que el agente detectó y decidió una
 persona.
 
-- **85 tests automáticos** en integración continua: dominio y clasificador,
+- **86 tests automáticos** en integración continua: dominio y clasificador,
   aceptación con un modelo simulado, y migraciones, triggers y permisos contra
-  un Postgres real. La demo se prueba aparte, con el build de producción y un
-  navegador, en escritorio y móvil.
+  un Postgres real. La demo se prueba aparte, con el build de producción, un
+  Supabase local y un navegador, también llamando a la API directamente.
 - **Controles, no solo instrucciones:** el agente no puede editar las etiquetas
   ni los datos, subir secretos ni terminar con las pruebas en rojo.
 - **Revisión independiente:** dos revisores automáticos de solo lectura y las
@@ -183,7 +184,7 @@ persona.
 - Las etiquetas son un criterio propio; otra persona podría decidir distinto en
   los casos dudosos.
 - Se evaluó un solo modelo, y el nivel gratuito falla en horas de saturación.
-- La demo no ejercita los permisos, los triggers ni el tiempo real.
+- Los visitantes de la demo comparten datos hasta la siguiente restauración.
 - No recibe correo real ni responde al cliente.
 
 # Trabajo futuro

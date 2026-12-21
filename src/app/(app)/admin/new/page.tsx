@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { ManualTicketForm } from "@/components/manual-ticket-form";
 import { Panel } from "@/components/ui";
 import { MANUAL_TICKETS_PER_HOUR } from "@/domain/tickets";
+import { redirect } from "next/navigation";
+import { isDemo } from "@/demo/mode";
 import { requireAdmin } from "@/server/viewer";
 
 export const metadata = { title: "Nuevo ticket · Nomadia Soporte" };
@@ -26,5 +28,6 @@ export default function NewTicketPage() {
 
 async function AdminOnly() {
   await requireAdmin();
+  if (isDemo()) redirect("/admin");
   return <ManualTicketForm />;
 }
