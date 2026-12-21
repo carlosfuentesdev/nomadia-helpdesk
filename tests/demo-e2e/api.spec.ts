@@ -36,3 +36,10 @@ test("con la sesión de una responsable, la API no deja salirse de lo permitido"
 test("restaurar exige el secreto del cron", async ({ request }) => {
   expect((await request.get("/api/cron/keep-alive")).status()).toBe(401);
 });
+
+test("las cabeceras impiden incrustar la web en otra página", async ({ request }) => {
+  const h = (await request.get("/login")).headers();
+  expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["x-powered-by"]).toBeUndefined();
+});

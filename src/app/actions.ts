@@ -37,7 +37,7 @@ export async function signIn(_prev: ActionResult | null, form: FormData): Promis
 
 export async function signOut() {
   const db = await createSessionClient();
-  await db.auth.signOut();
+  await db.auth.signOut({ scope: "local" }); // solo esta sesión: en la demo varios visitantes comparten usuario
   redirect("/login");
 }
 
