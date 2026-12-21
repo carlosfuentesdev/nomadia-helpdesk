@@ -57,9 +57,9 @@ Objetivos:
 
 # La aplicación
 
-![Vista de administración: todos los tickets, con resumen y filtros.](img/administracion.png){width=88%}
+![Vista de administración: todos los tickets, con resumen y filtros.](img/administracion.png){width=68%}
 
-![Tablero de una responsable: solo aparecen sus tickets.](img/tablero.png){width=88%}
+![Tablero de una responsable: solo aparecen sus tickets.](img/tablero.png){width=68%}
 
 - **Responsable:** kanban de cuatro columnas (Nuevo, En curso, Esperando al
   cliente y Resuelto), con arrastrar y soltar o un selector en el móvil.
@@ -67,6 +67,8 @@ Objetivos:
   responsable, alta manual, corrección de categorías, reintentos, pantalla de
   aciertos y cambio de responsable.
 - **Tiempo real:** el tablero y la administración se actualizan solos.
+
+\clearpage
 
 # Arquitectura
 
@@ -89,7 +91,7 @@ El código se divide en capas que solo dependen hacia abajo: interfaz, casos de
 uso, clasificador y dominio puro.
 
 | ADR | Decisión | Motivo |
-| --- | --- | --- |
+| --- | -------------------- | ------------------------------ |
 | 001 | Una sola aplicación Next.js | Poca lógica de servidor; un único despliegue |
 | 002 | Autorización con Row Level Security | La clave pública viaja al navegador: filtrar en la interfaz no protege |
 | 003 | Asignación por triggers | Cualquier vía de escritura asigna igual |

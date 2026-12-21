@@ -58,6 +58,9 @@ jobs:
   secrets:
     name: Escaneo de secretos (gitleaks)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # en PRs, gitleaks pide a la API la lista de commits
     steps:
       - uses: actions/checkout@v7
         with:
