@@ -9,7 +9,7 @@ Los correos de soporte entran, un LLM los clasifica en una de 4 categorías y ca
 
 ## La demo pública
 
-Se entra eligiendo un usuario. Enseña los 50 correos con la clasificación que dio el modelo en la evaluación del 15/12/2026 ([informe](eval/reports/2026-12-15T12-14-18-588Z.json)) y no usa Supabase ni llama a ningún LLM: no hay claves, ni contraseñas, ni datos que un visitante pueda cambiar. En el tablero se pueden mover tickets, pero al recargar vuelven a su sitio. La aplicación completa (base de datos, permisos, importación y clasificación en vivo) se arranca con los pasos de abajo. Motivos en [ADR-006](docs/decisions/006-demo-de-solo-lectura.md).
+Se entra eligiendo un usuario. Enseña los 50 correos con la clasificación que guardó la aplicación completa al importarlos el 15/12/2026 (las mismas 50 categorías que en la [evaluación](eval/reports/2026-12-15T12-14-18-588Z.json)) y no usa Supabase ni llama a ningún LLM: no hay claves, ni contraseñas, ni datos que un visitante pueda cambiar. En el tablero se pueden mover tickets, pero al recargar vuelven a su sitio. La aplicación completa (base de datos, permisos, importación y clasificación en vivo) se arranca con los pasos de abajo. Motivos en [ADR-006](docs/decisions/006-demo-de-solo-lectura.md).
 
 ## Qué hace
 

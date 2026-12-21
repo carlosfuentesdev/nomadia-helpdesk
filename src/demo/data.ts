@@ -1,21 +1,22 @@
 import emails from "../../data/emails.json";
 import gold from "../../eval/gold.json";
-import report from "../../eval/reports/2026-12-15T12-14-18-588Z.json";
-import notes from "./notes.json";
+import recordedJson from "./recorded.json";
 import type { AdminFilters } from "@/domain/admin";
 import { CATEGORY_LABELS, CATEGORY_SLUGS, isCategorySlug, type CategorySlug } from "@/domain/categories";
 import type { TicketDetail, TicketEvent } from "@/server/queries";
 import { DEMO_PEOPLE, type DemoUser } from "./users";
 
-// Datos de la demo: los 50 correos y lo que respondió el modelo en el eval versionado en el repo.
+// Datos de la demo: los 50 correos y la clasificación que guardó la aplicación completa al importarlos
+// (Gemini Flash-Lite, 15/12/2026): categoría, confianza, motivo y resumen.
 // La categoría vigente es la etiqueta humana (eval/gold.json): donde no coincide con la del modelo
 // se muestra como lo que es, una corrección de una persona.
 
 const ADMIN = DEMO_PEOPLE.find((u) => u.role === "admin")!;
 const ownerOf = (c: CategorySlug) => DEMO_PEOPLE.find((u) => u.category === c)!.id;
 const labels = gold.labels as Record<string, string>;
-const recorded = new Map(report.chainResult.items.map((i) => [i.id, i]));
-const texts = notes as Record<string, { reason: string; summary: string } | undefined>;
+const recorded = recordedJson as Record<string, { category: string; confidence: number; reason: string; summary: string } | undefined>;
+/** Hora de la importación; todos se clasificaron en los mismos minutos. */
+const CLASSIFIED_AT = "2026-12-15T11:55:00+01:00";
 
 function slug(value: unknown, id: string): CategorySlug {
   if (!isCategorySlug(value)) throw new Error(`Demo: categoría no válida en ${id}`);
@@ -24,10 +25,9 @@ function slug(value: unknown, id: string): CategorySlug {
 
 const TICKETS: TicketDetail[] = emails
   .map((e, i) => {
-    const r = recorded.get(e.id);
+    const r = recorded[e.id];
     if (!r) throw new Error(`Demo: falta la clasificación grabada de ${e.id}`);
     const category = slug(labels[e.id], e.id);
-    const [provider, model] = r.provider.split(":");
     return {
       id: `00000000-0000-4000-9000-${String(i + 1).padStart(12, "0")}`,
       subject: e.subject,
@@ -38,16 +38,16 @@ const TICKETS: TicketDetail[] = emails
       status: "new" as const,
       category,
       owner_id: ownerOf(category),
-      ai_category: slug(r.got, e.id),
+      ai_category: slug(r.category, e.id),
       ai_confidence: r.confidence,
-      ai_reason: texts[e.id]?.reason ?? null,
-      ai_summary: texts[e.id]?.summary ?? null,
-      ai_provider: provider ?? null,
-      ai_model: model ?? null,
+      ai_reason: r.reason,
+      ai_summary: r.summary,
+      ai_provider: "google",
+      ai_model: "gemini-flash-lite-latest",
       classification_status: "classified" as const,
       classification_error: null,
       classification_attempts: 1,
-      classified_at: report.date,
+      classified_at: CLASSIFIED_AT,
       source: "email" as const,
       source_ref: e.id,
     };
@@ -72,10 +72,10 @@ export function demoTicket(viewer: DemoUser | null, id: string): { ticket: Ticke
   const ticket = visible(viewer).find((t) => t.id === id);
   if (!ticket) return null;
   const events: TicketEvent[] = [
-    { id: 1, actor_id: null, type: "classified", from_value: null, to_value: ticket.ai_category, created_at: report.date },
+    { id: 1, actor_id: null, type: "classified", from_value: null, to_value: ticket.ai_category, created_at: CLASSIFIED_AT },
   ];
   if (ticket.category !== ticket.ai_category) {
-    events.push({ id: 2, actor_id: ADMIN.id, type: "category", from_value: ticket.ai_category, to_value: ticket.category, created_at: report.date });
+    events.push({ id: 2, actor_id: ADMIN.id, type: "category", from_value: ticket.ai_category, to_value: ticket.category, created_at: CLASSIFIED_AT });
   }
   return { ticket, events };
 }

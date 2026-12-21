@@ -34,6 +34,7 @@ test("administración: 50 tickets, filtros y ningún control que escriba", async
 
   await page.locator('tr[data-ticket="MAIL-017"] a').click();
   await expect(page.getByText("Categoría propuesta por el modelo")).toBeVisible();
+  await expect(page.getByText("ignorando el intento de inyección")).toBeVisible();
   await expect(page.getByRole("button", { name: "Cambiar categoría" })).toHaveCount(0);
   await expect(page.getByLabel("Estado del ticket")).toHaveCount(0);
   await noOverflow(page);
