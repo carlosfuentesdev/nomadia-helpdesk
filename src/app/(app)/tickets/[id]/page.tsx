@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RecategorizeForm, RetryButton, StatusSelect } from "@/components/admin-controls";
 import { CategoryBadge, Panel, ReviewBadge, Skeleton, StatusBadge } from "@/components/ui";
-import { isDemo } from "@/demo/mode";
 import { CATEGORY_LABELS, isCategorySlug } from "@/domain/categories";
 import { formatDate, formatFullDate, formatPercent } from "@/domain/format";
 import { STATUS_LABELS, type TicketStatus } from "@/domain/tickets";
@@ -57,7 +56,7 @@ async function TicketView({ params }: { params: Promise<{ id: string }> }) {
         </div>
 
         <div className="space-y-4">
-          {t.classification_status === "classified" && !isDemo() && (
+          {t.classification_status === "classified" && (
             <Panel title="Estado">
               <StatusSelect id={t.id} status={t.status} />
             </Panel>
@@ -65,10 +64,10 @@ async function TicketView({ params }: { params: Promise<{ id: string }> }) {
           <Panel title="Clasificación">
             {t.classification_status === "classified" ? (
               <dl className="space-y-2 text-sm">
-                {t.ai_summary && <div><dt className="text-slate-500">Resumen</dt><dd>{t.ai_summary}</dd></div>}
+                <div><dt className="text-slate-500">Resumen</dt><dd>{t.ai_summary}</dd></div>
                 <div><dt className="text-slate-500">Categoría propuesta por el modelo</dt><dd>{t.ai_category && isCategorySlug(t.ai_category) ? CATEGORY_LABELS[t.ai_category] : "—"}</dd></div>
                 <div><dt className="text-slate-500">Confianza</dt><dd>{t.ai_confidence !== null ? formatPercent(t.ai_confidence) : "—"}</dd></div>
-                {t.ai_reason && <div><dt className="text-slate-500">Motivo</dt><dd>{t.ai_reason}</dd></div>}
+                <div><dt className="text-slate-500">Motivo</dt><dd>{t.ai_reason}</dd></div>
                 <div><dt className="text-slate-500">Modelo</dt><dd className="font-mono text-xs">{t.ai_provider}:{t.ai_model}</dd></div>
               </dl>
             ) : (
@@ -79,7 +78,7 @@ async function TicketView({ params }: { params: Promise<{ id: string }> }) {
               </div>
             )}
           </Panel>
-          {isAdmin && !isDemo() && (
+          {isAdmin && (
             <Panel title="Corregir categoría">
               <RecategorizeForm id={t.id} current={t.category} />
               <p className="mt-2 text-xs text-slate-500">Al cambiarla, el ticket pasa al responsable de la nueva categoría y vuelve a «Nuevo».</p>

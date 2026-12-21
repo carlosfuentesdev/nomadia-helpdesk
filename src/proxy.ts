@@ -1,12 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { DEMO_COOKIE, isDemo } from "@/demo/mode";
-import { findDemoUser } from "@/demo/users";
 
 // Refresca la sesión de Supabase en cada petición y encamina por rol.
 // Es comodidad de navegación: quién ve qué lo decide RLS en la base de datos (ADR-002).
 export async function proxy(request: NextRequest) {
-  if (isDemo()) return demoProxy(request);
   let response = NextResponse.next({ request });
   const db = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
     cookies: {
@@ -38,19 +35,6 @@ export async function proxy(request: NextRequest) {
     if (path.startsWith("/board") && profile?.role === "admin") return go("/admin");
   }
   return response;
-}
-
-/** Demo: mismo encaminamiento por rol, con el usuario elegido en lugar de una sesión de Supabase. */
-function demoProxy(request: NextRequest) {
-  const user = findDemoUser(request.cookies.get(DEMO_COOKIE)?.value);
-  const path = request.nextUrl.pathname;
-  const go = (to: string) => NextResponse.redirect(new URL(to, request.url));
-  if (!user) return path === "/login" ? NextResponse.next() : go("/login");
-  const home = user.role === "admin" ? "/admin" : "/board";
-  if (path === "/login" || path === "/" || path === "/admin/new") return go(home);
-  if (path.startsWith("/admin") && user.role !== "admin") return go(home);
-  if (path.startsWith("/board") && user.role === "admin") return go(home);
-  return NextResponse.next();
 }
 
 export const config = {

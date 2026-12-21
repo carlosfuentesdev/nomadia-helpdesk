@@ -2,7 +2,7 @@
 
 Fichero de relevo: se lee al empezar cada sesión y se actualiza antes de `/compact` o `/clear`.
 
-- **Fase actual:** 6 · Entregada; después, demo pública de solo lectura (ADR-006)
+- **Fase actual:** 6 · Entregada; después, demo pública (ADR-006)
 - **Último tag:** phase-5 (phase-6 al enviar la entrega)
 - **Tarea en curso:** ninguna
 - **Última vuelta del ciclo:** 79 tests en verde; eval 49/50 tras el último cambio del prompt (antes 48/50); e2e 20/20 contra producción; historial de pruebas de MAIL-001 limpiado (18 eventos `status`)

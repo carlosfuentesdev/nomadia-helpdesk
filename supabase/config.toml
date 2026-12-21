@@ -1,0 +1,24 @@
+# Supabase en local y en CI (`supabase start`). El proyecto remoto se configura en su panel.
+project_id = "nomadia-helpdesk"
+
+[api]
+schemas = ["public"]
+
+[auth]
+# Nadie se registra: los usuarios los crea el servidor.
+enable_signup = false
+
+[studio]
+enabled = false
+
+[inbucket]
+enabled = false
+
+[storage]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false

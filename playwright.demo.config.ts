@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Demo pública de solo lectura sobre el build de producción, sin Supabase ni claves (se ejecuta en CI).
+// Demo pública sobre el build de producción y un Supabase local (se ejecuta en CI).
 const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
 
 export default defineConfig({

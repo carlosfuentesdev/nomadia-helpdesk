@@ -2,7 +2,7 @@
 
 Los correos de soporte entran, un LLM los clasifica en una de 4 categorías y cada ticket se asigna automáticamente al responsable de su categoría. Cada responsable trabaja en su kanban; el administrador lo ve todo.
 
-- **Demo:** https://nomadia-helpdesk.vercel.app (solo lectura, sin contraseña)
+- **Demo:** https://nomadia-helpdesk.vercel.app (sin contraseña)
 - **Memoria:** [PDF](docs/memoria/memoria.pdf)
 - **Stack:** Next.js 16 (App Router, TypeScript estricto) · Supabase (Postgres, Auth, RLS, Realtime) · Vercel AI SDK 7 · Vercel (región `cdg1`, París)
 
@@ -10,7 +10,9 @@ Los correos de soporte entran, un LLM los clasifica en una de 4 categorías y ca
 
 ## La demo pública
 
-Se entra eligiendo un usuario. Enseña los 50 correos con la clasificación que guardó la aplicación completa al importarlos el 15/12/2026 (las mismas 50 categorías que en la [evaluación](eval/reports/2026-12-15T12-14-18-588Z.json)) y no usa Supabase ni llama a ningún LLM: no hay claves, ni contraseñas, ni datos que un visitante pueda cambiar. En el tablero se pueden mover tickets, pero al recargar vuelven a su sitio. La aplicación completa (base de datos, permisos, importación y clasificación en vivo) se arranca con los pasos de abajo. Motivos en [ADR-006](docs/decisions/006-demo-de-solo-lectura.md).
+Se entra eligiendo un usuario, sin contraseña. Funciona con Supabase de verdad: cada responsable ve solo sus tickets porque lo impone la base de datos, y los cambios se guardan y aparecen en tiempo real en las demás sesiones. Los 50 correos llevan la clasificación que guardó la aplicación completa el 15/12/2026 (las mismas 50 categorías que en la [evaluación](eval/reports/2026-12-15T12-14-18-588Z.json)).
+
+Está desactivado lo que no se puede ofrecer abierto a cualquiera: las llamadas al LLM, la importación y las altas de texto libre. Los datos se restauran cada mañana. Motivos en [ADR-006](docs/decisions/006-demo-publica.md).
 
 ## Qué hace
 
@@ -33,9 +35,7 @@ pnpm dev                       # http://localhost:3000
 
 `pnpm run import:emails` lleva `run` porque `pnpm import` es un comando propio de pnpm. La importación también se lanza desde `/admin` con «Importar correos».
 
-Comprobaciones: `pnpm typecheck` · `pnpm lint` · `pnpm test` (unitarios, hooks, BD contra Postgres y aceptación con LLM simulado) · `pnpm eval` (precisión con el LLM real) · `pnpm e2e` (Playwright contra Supabase) · `pnpm e2e:demo` (la demo de solo lectura, también en CI).
-
-Para ver solo la demo, sin Supabase: `NEXT_PUBLIC_DEMO=1` en `.env.local` y `pnpm dev`.
+Comprobaciones: `pnpm typecheck` · `pnpm lint` · `pnpm test` (unitarios, hooks, BD contra Postgres y aceptación con LLM simulado) · `pnpm eval` (precisión con el LLM real) · `pnpm e2e` (Playwright contra Supabase) · `pnpm e2e:demo` (la demo pública contra un Supabase local, también en CI).
 
 ## Modelo y motivo
 
