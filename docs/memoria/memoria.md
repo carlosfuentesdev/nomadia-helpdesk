@@ -57,9 +57,10 @@ Objetivos:
 
 # La aplicación
 
-![Vista de administración: todos los tickets, con resumen y filtros.](img/administracion.png){width=68%}
+![](img/administracion.png){width=49%} ![](img/tablero.png){width=49%}
 
-![Tablero de una responsable: solo aparecen sus tickets.](img/tablero.png){width=68%}
+*A la izquierda, la administración, con todos los tickets. A la derecha, el
+tablero de una responsable, que solo ve los suyos.*
 
 - **Responsable:** kanban de cuatro columnas (Nuevo, En curso, Esperando al
   cliente y Resuelto), con arrastrar y soltar o un selector en el móvil.
