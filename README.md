@@ -2,20 +2,14 @@
 
 Los correos de soporte entran, un LLM los clasifica en una de 4 categorías y cada ticket se asigna automáticamente al responsable de su categoría. Cada responsable trabaja en su kanban; el administrador lo ve todo.
 
-- **App:** https://nomadia-helpdesk.vercel.app
+- **Demo:** https://nomadia-helpdesk.vercel.app (solo lectura, sin contraseña)
 - **Stack:** Next.js 16 (App Router, TypeScript estricto) · Supabase (Postgres, Auth, RLS, Realtime) · Vercel AI SDK 7 · Vercel (región `cdg1`, París)
 
-## Credenciales de demostración
+> **Origen:** nació como prueba técnica de un proceso de selección (diciembre de 2026). El caso de negocio, las categorías y los 50 correos de `data/emails.json` venían en el enunciado y son ficticios; el diseño, el código, las pruebas y la evaluación son míos.
 
-Contraseña de todos: `Nomadia-Demo-2026`. Solo dan acceso a esta demo.
+## La demo pública
 
-| Usuario | Rol | Categoría |
-| --- | --- | --- |
-| `admin@nomadia.demo` | Administrador | Todas |
-| `lucia.ferrer@nomadia.demo` | Responsable | Reservas y modificaciones |
-| `marc.oliver@nomadia.demo` | Responsable | Facturación y pagos |
-| `irene.salas@nomadia.demo` | Responsable | Incidencias en destino |
-| `dani.pons@nomadia.demo` | Responsable | Acceso y soporte técnico |
+Se entra eligiendo un usuario. Enseña los 50 correos con la clasificación que dio el modelo en la evaluación del 15/12/2026 ([informe](eval/reports/2026-12-15T12-14-18-588Z.json)) y no usa Supabase ni llama a ningún LLM: no hay claves, ni contraseñas, ni datos que un visitante pueda cambiar. En el tablero se pueden mover tickets, pero al recargar vuelven a su sitio. La aplicación completa (base de datos, permisos, importación y clasificación en vivo) se arranca con los pasos de abajo. Motivos en [ADR-006](docs/decisions/006-demo-de-solo-lectura.md).
 
 ## Qué hace
 
@@ -31,14 +25,16 @@ Requisitos: Node 22, pnpm 10 y un proyecto de Supabase.
 pnpm install
 cp .env.example .env.local     # rellena las variables (ver comentarios del fichero)
 pnpm migrate                   # aplica supabase/migrations al proyecto
-pnpm seed                      # 5 usuarios de demo y 4 categorías
+pnpm seed                      # 5 usuarios de prueba (scripts/demo-users.ts) y 4 categorías
 pnpm run import:emails         # importa y clasifica data/emails.json (idempotente)
 pnpm dev                       # http://localhost:3000
 ```
 
 `pnpm run import:emails` lleva `run` porque `pnpm import` es un comando propio de pnpm. La importación también se lanza desde `/admin` con «Importar correos».
 
-Comprobaciones: `pnpm typecheck` · `pnpm lint` · `pnpm test` (unitarios, hooks, BD contra Postgres y aceptación con LLM simulado) · `pnpm eval` (precisión con el LLM real) · `pnpm e2e` (Playwright contra Supabase).
+Comprobaciones: `pnpm typecheck` · `pnpm lint` · `pnpm test` (unitarios, hooks, BD contra Postgres y aceptación con LLM simulado) · `pnpm eval` (precisión con el LLM real) · `pnpm e2e` (Playwright contra Supabase) · `pnpm e2e:demo` (la demo de solo lectura, también en CI).
+
+Para ver solo la demo, sin Supabase: `NEXT_PUBLIC_DEMO=1` en `.env.local` y `pnpm dev`.
 
 ## Modelo y motivo
 
@@ -95,7 +91,7 @@ Recepción real de correo (IMAP o webhook) y respuesta al cliente; registro de u
 - **Calibrar el umbral de confianza** con más datos etiquetados; la confianza que el propio modelo declara suele estar mal calibrada.
 - **Aprender de las correcciones del admin:** las más frecuentes, como ejemplos en el prompt, y volver a medir con `pnpm eval`.
 - **Notificaciones** al responsable y SLA por categoría, priorizando las incidencias con viajeros ya en destino.
-- **Base de datos de producción separada de la de pruebas.** Hoy la demo comparte proyecto de Supabase con los e2e.
+- **Base de datos de producción separada de la de pruebas.** Durante la prueba, la aplicación desplegada compartía proyecto de Supabase con los e2e.
 
 ## Cómo se ha usado la IA
 

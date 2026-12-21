@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { OwnerSelect } from "@/components/admin-controls";
 import { CategoryBadge, Panel, Skeleton } from "@/components/ui";
+import { isDemo } from "@/demo/mode";
 import { CATEGORY_DESCRIPTIONS } from "@/domain/categories";
 import { listCategoriesWithOwner, listProfiles } from "@/server/queries";
 import { requireAdmin } from "@/server/viewer";
@@ -30,7 +31,9 @@ async function Categories() {
           <li key={c.slug} className="flex flex-wrap items-center gap-3 py-3">
             <CategoryBadge category={c.slug} />
             <span className="flex-1 text-sm text-slate-600">{CATEGORY_DESCRIPTIONS[c.slug]}</span>
-            <OwnerSelect slug={c.slug} ownerId={c.owner_id} owners={owners} />
+            {isDemo()
+              ? <span className="text-sm font-medium">{owners.find((o) => o.id === c.owner_id)?.full_name}</span>
+              : <OwnerSelect slug={c.slug} ownerId={c.owner_id} owners={owners} />}
           </li>
         ))}
       </ul>

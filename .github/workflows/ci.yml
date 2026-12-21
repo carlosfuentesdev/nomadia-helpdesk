@@ -32,6 +32,29 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
 
+  demo:
+    name: Demo de solo lectura (build y navegador)
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_DEMO: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e:demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-demo
+          path: test-results/
+          if-no-files-found: ignore
+
   secrets:
     name: Escaneo de secretos (gitleaks)
     runs-on: ubuntu-latest
