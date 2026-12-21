@@ -3,6 +3,7 @@
 Los correos de soporte entran, un LLM los clasifica en una de 4 categorías y cada ticket se asigna automáticamente al responsable de su categoría. Cada responsable trabaja en su kanban; el administrador lo ve todo.
 
 - **Demo:** https://nomadia-helpdesk.vercel.app (solo lectura, sin contraseña)
+- **Memoria:** [PDF](docs/memoria/memoria.pdf)
 - **Stack:** Next.js 16 (App Router, TypeScript estricto) · Supabase (Postgres, Auth, RLS, Realtime) · Vercel AI SDK 7 · Vercel (región `cdg1`, París)
 
 > **Origen:** nació como prueba técnica de un proceso de selección (diciembre de 2026). El caso de negocio, las categorías y los 50 correos de `data/emails.json` venían en el enunciado y son ficticios; el diseño, el código, las pruebas y la evaluación son míos.
